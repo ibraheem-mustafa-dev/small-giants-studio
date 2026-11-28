@@ -1,0 +1,9 @@
+/* Small Giants Studio motion. */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);       /* entrances, the giant's growth */
+  --ease-spring: cubic-bezier(.3, 1.5, .5, 1);   /* hovers that "grow" */
+  --dur-fast: .2s;
+  --dur: .45s;
+  --dur-slow: .8s;
+  --reveal-distance: 28px;    /* how far a block rises as it scrolls into view */
+}

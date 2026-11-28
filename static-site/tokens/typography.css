@@ -1,0 +1,44 @@
+/* Small Giants Studio type. Fonts are served from /fonts (see /fonts.css). */
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+
+  /* Hero headline: phone, tablet, small desktop (under 1280), desktop */
+  --display-xl-m: 46px;
+  --display-xl-t: 68px;
+  --display-xl-l: 88px;
+  --display-xl-d: 112px;
+
+  /* Section headings */
+  --h2-m: 36px;
+  --h2-t: 48px;
+  --h2-d: 64px;
+
+  /* Card and row titles */
+  --h3-m: 26px;
+  --h3-t: 30px;
+  --h3-d: 36px;
+  --h4-m: 21px;
+  --h4-d: 24px;
+
+  /* Running text */
+  --lead-m: 17px;
+  --lead-t: 19px;
+  --lead-d: 21px;
+  --body-m: 16px;
+  --body-d: 17px;
+  --small: 14px;
+  --eyebrow: 13px;
+
+  --weight-display: 600;
+  --weight-body: 400;
+  --weight-strong: 700;
+
+  --leading-display: .95;
+  --leading-heading: 1.04;
+  --leading-body: 1.55;
+
+  --tracking-display: -.035em;
+  --tracking-heading: -.025em;
+  --tracking-eyebrow: .14em;
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Call to action with booking</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section id="chat" data-part="cta-band" style="position:relative;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font-body);scroll-margin-top:var(--header-h-d)">
+<div style="position:relative;max-width:var(--max-w);margin:0 auto;padding:{{ L.pad }};box-sizing:border-box;display:flex;flex-direction:column;gap:{{ L.gap }}">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px">
+<p data-reveal="" style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Not sure where to start?</p>
+<h2 data-reveal="clip" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h }};line-height:var(--leading-display);letter-spacing:var(--tracking-display);color:var(--text)">Let's have a <em style="font-style:normal;color:var(--accent-em)">chat.</em></h2>
+<p data-reveal="" style="margin:0;max-width:640px;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty">Bring me an idea or a headache. I'll draw up your digital blueprint, on the spot. No hard sell, just an honest conversation about what's holding you back.</p>
+</div>
+<div style="display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.gap }};align-items:stretch">
+<div style="position:relative;min-height:{{ L.sceneH }};display:flex;flex-direction:column;justify-content:flex-end">
+<div aria-hidden="true" style="position:absolute;inset:{{ L.sceneInset }};pointer-events:none"><dc-import name="Giant2D" hint-size="100%,100%" style="position:absolute;inset:0;display:block"></dc-import></div>
+<p style="position:relative;margin:0;font-size:var(--body-m);color:var(--text-body)">Rather talk now? <a href="tel:+447424449555" style="color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--text)">07424 449555</a> or <a href="mailto:hello@smallgiantsstudio.co.uk" style="color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--text)">hello@smallgiantsstudio.co.uk</a></p>
+</div>
+<div style="display:flex;justify-content:{{ L.cardAlign }}">
+<dc-import name="BookCall" hint-size="560px,600px"></dc-import>
+</div>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  state = { w: window.innerWidth };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w: w }); };
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+  }
+  renderVals() {
+    const w = this.state.w;
+    const bp = w < 768 ? 'm' : w < 1024 ? 't' : 'd';
+    const v = (m, t, d) => (bp === 'm' ? m : bp === 't' ? t : d);
+    return {
+      L: {
+        pad: v('var(--section-m) var(--gutter-m)', 'var(--section-t) var(--gutter-t)', 'var(--section-d) var(--gutter-d)'),
+        cols: v('1fr', '1fr', 'minmax(0, 1fr) minmax(0, 560px)'),
+        gap: v('28px', '36px', '56px'),
+        sceneH: v('320px', '400px', '0'),
+        sceneInset: v('-10px -20px 56px', '-10px -32px 48px', '-60px -40px 40px -120px'),
+        cardAlign: v('stretch', 'center', 'flex-end'),
+        h: v('var(--display-xl-m)', 'var(--display-xl-t)', w >= 1280 ? 'var(--display-xl-d)' : 'var(--display-xl-l)'),
+        lead: v('var(--lead-m)', 'var(--lead-t)', 'var(--lead-d)')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* Small Giants Studio colours, from the brand sheet.
+   SGS teal and the three ambers never change. Everything else has a dark value (the default) and a light
+   value, switched by data-theme on <html>.
+   Rules from the brand sheet: never dark green; never amber text on teal. Golden amber is for large
+   headline emphasis on teal only (--accent-em in the dark theme). */
+:root {
+  /* Brand colours */
+  --teal: #1F7A7A;                /* SGS teal */
+  --amber: #D97706;               /* amber */
+  --orange: #F59E0B;              /* bright amber: buttons, the seed, fruit, sunrise */
+  --gold: #FBBF24;                /* golden amber: large headline emphasis on teal only */
+
+  /* The logo's own teal gradient, darkest to lightest */
+  --teal-deep: #095557;
+  --teal-mid: #3C9B98;
+  --teal-soft: #8CCFC2;
+  --mint: #B8EBDA;
+
+  /* Fixed grounds, for things that keep their colour in both themes */
+  --ink: #062A2C;
+  --cream: #FFF6E5;
+  --orange-bright: #FBBF24;       /* primary button hover */
+
+  /* Themed: dark */
+  --bg: #062A2C;                  /* the page, and the ground of every 3D scene */
+  --bg-alt: #095557;              /* alternate sections */
+  --surface: #0B3A3C;             /* cards */
+  --surface-2: #0F4648;           /* cards on alternate sections, hovered cards */
+  --text: #F4FBF8;                /* headings */
+  --text-body: #D5EAE5;           /* running text */
+  --text-muted: #A9D2CB;          /* captions */
+  --accent: #B8EBDA;              /* eyebrows, small highlights */
+  --accent-em: #FBBF24;           /* emphasised words in large headings */
+  --link: #B8EBDA;
+  --line: rgba(184, 235, 218, .18);
+  --glass: rgba(6, 42, 44, .78);  /* header bar, cards floating over a 3D scene */
+  --shadow: rgba(0, 0, 0, .45);
+}
+
+html[data-theme="light"] {
+  --bg: #FFF6E5;
+  --bg-alt: #F6EAD2;
+  --surface: #FFFDF8;
+  --surface-2: #FFFFFF;
+  --text: #0A2E2F;
+  --text-body: #2E4A4B;
+  --text-muted: #4B6566;
+  --accent: #1F7A7A;
+  --accent-em: #1F7A7A;
+  --link: #9A4A04;                /* amber is too pale for text on cream, so links use this deeper cut */
+  --line: rgba(10, 46, 47, .16);
+  --glass: rgba(255, 246, 229, .82);
+  --shadow: rgba(10, 46, 47, .22);
+}

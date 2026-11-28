@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer data-part="site-footer" style="position:relative;background:var(--bg);color:var(--text);font-family:var(--font-body);border-top:1px solid var(--line);overflow:hidden">
+<div style="max-width:var(--max-w);margin:0 auto;padding:{{ L.pad }};box-sizing:border-box;display:flex;flex-direction:column;gap:{{ L.gap }}">
+<div style="display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.colGap }};align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<dc-import name="Logo" height="48px" hint-size="170px,48px"></dc-import>
+<p style="margin:0;max-width:340px;font-size:var(--body-m);line-height:var(--leading-body);color:var(--text-muted)">Helping human-led businesses compete with the giants. Based in Birmingham, working across the UK.</p>
+</div>
+<nav aria-label="Services" style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Services</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+<li><a href="/services#websites" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Website design and development</a></li>
+<li><a href="/services#ai-automation" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">AI and automation</a></li>
+<li><a href="/services#ai-training" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">AI training and mentoring</a></li>
+<li><a href="/services#crm-operations" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">CRM and operations</a></li>
+<li><a href="/services#seo-geo" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">SEO, GEO and digital marketing</a></li>
+<li><a href="/services#marketing-strategy" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Marketing strategy</a></li>
+<li><a href="/services#digital-transformation" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Digital transformation</a></li>
+</ul>
+</nav>
+<nav aria-label="Company" style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Company</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+<li><a href="/work" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Work</a></li>
+<li><a href="/about" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">About</a></li>
+<li><a href="/sustainability" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Sustainability</a></li>
+<li><a href="/contact" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Contact</a></li>
+<li><a href="/privacy-policy" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Privacy policy</a></li>
+<li><a href="/terms-of-service" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Terms of service</a></li>
+</ul>
+</nav>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Get in touch</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+<li><a href="mailto:hello@smallgiantsstudio.co.uk" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">hello@smallgiantsstudio.co.uk</a></li>
+<li><a href="tel:+447424449555" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">07424 449555</a></li>
+<li><a href="https://www.linkedin.com/in/ibraheem-mustafa" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-size:var(--body-m);text-decoration:none;transition:color var(--dur-fast) ease" style-hover="color:var(--accent);text-decoration:underline">Ibraheem on LinkedIn</a></li>
+<li><span style="display:inline-flex;align-items:center;min-height:44px;color:var(--text-muted);font-size:var(--body-m)">Birmingham, UK</span></li>
+</ul>
+</div>
+</div>
+<p aria-hidden="true" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-style:normal;font-size:{{ L.big }};line-height:.9;letter-spacing:var(--tracking-display);color:var(--accent);opacity:.2;white-space:nowrap">Every giant starts small.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid var(--line);font-size:var(--small);line-height:var(--leading-body);color:var(--text-muted)">
+<p style="margin:0">© 2026 Small Giants Studio Ltd. Registered in England and Wales (16959564).</p>
+<p data-part="footer-aside" style="margin:0;font-size:var(--small);color:var(--text-muted)">No giants were harmed in the making of this website.</p>
+<p style="margin:0">Every client plants trees through Evertreen.</p>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
+class Component extends DCLogic {
+  state = { w: window.innerWidth, theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w: w }); };
+    this.onTheme = () => { this.setState({ theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' }); };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('sgs-theme', this.onTheme);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('sgs-theme', this.onTheme);
+  }
+  renderVals() {
+    const w = this.state.w;
+    const bp = w < 768 ? 'm' : w < 1024 ? 't' : 'd';
+    const v = (m, t, d) => (bp === 'm' ? m : bp === 't' ? t : d);
+    return {
+      L: {
+        pad: v('56px var(--gutter-m) 32px', '64px var(--gutter-t) 32px', '80px var(--gutter-d) 36px'),
+        gap: v('36px', '44px', '56px'),
+        cols: v('1fr', 'repeat(2, minmax(0, 1fr))', 'minmax(0, 1.5fr) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr))'),
+        colGap: v('32px', '40px 32px', '48px'),
+        big: v('34px', '68px', w >= 1280 ? '118px' : '92px')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

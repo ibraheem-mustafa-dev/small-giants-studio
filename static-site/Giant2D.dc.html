@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The giant</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div ref="{{ ref }}" aria-hidden="true" data-part="giant-2d" style="position:relative;width:100%;height:100%;min-height:240px;pointer-events:none">
+<div style="position:absolute;left:50%;bottom:0;height:{{ artH }};aspect-ratio:1290/1320;transform:translateX(-50%)">
+<div ref="{{ giantWrap }}" style="position:absolute;inset:0">
+<svg ref="{{ giantRef }}" viewBox="380 370 1290 1320" style="display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 97%;transform:scale({{ startScale }});will-change:transform">
+<defs><radialGradient id="{{ gid }}" cx="50.8%" cy="78.8%" r="67.8%"><stop offset="0" stop-color="{{ c0 }}"></stop><stop offset=".16" stop-color="{{ c1 }}"></stop><stop offset=".36" stop-color="{{ c2 }}"></stop><stop offset=".54" stop-color="{{ c3 }}"></stop><stop offset=".72" stop-color="{{ c4 }}"></stop><stop offset=".87" stop-color="{{ c5 }}"></stop><stop offset="1" stop-color="{{ c6 }}"></stop></radialGradient></defs>
+<path d="M1630.46,1664.11s-388.23-36.57-606.48-27.24c-218.22-9.33-606.45,27.24-606.45,27.24,60.69-10.89,238.08-47.46,334.55-153.26,96.47-105.81,136.92-290.97,136.92-479.25s-86.76-261.8-86.76-261.8c-15.15,63.01-102.29,97.62-102.29,97.62,13.62,27.24,21.78,70.82,35.4,106.6,13.62,35.78,50.95,29.56,75.08,29.56s29.94,28.41,30.73,37.74c.77,9.33,6.99,33.08-17.11,43.58-24.12,10.48-56.03.77-86.76-15.17-30.73-15.96-73.9-50.19-106.6-89.1-32.67-38.89-51.33-63.78-59.9-88.29-8.54-24.51,3.9-43.58,9.74-52.92,5.81-9.33,12.83-29.17,29.94-58.35,17.11-29.17,76.25-77.81,76.25-77.81l2.12-10.12c9.95-47.43,51.05-81.91,99.51-83.42,24.33-.76,46.54-1.45,54.37-1.76,20.22-.79,61.08-10.12,93.74-28,32.69-17.9,37.36-36.57,36.19-47.08-1.17-10.51-25.3-34.25-25.3-48.25s8.57-28.38,8.57-28.38l1.38-25.02c1.43-25.5,22.03-45.72,47.56-46.64l19.13-.71,19.13.71c25.53.92,46.16,21.14,47.56,46.64l1.4,25.02s8.54,14.38,8.54,28.38-24.1,37.74-25.27,48.25c-1.17,10.51,3.49,29.17,36.19,47.08,32.67,17.88,73.52,27.21,93.74,28,7.8.31,30.04.99,54.37,1.76,48.45,1.5,89.56,35.98,99.51,83.42l2.12,10.12s59.11,48.63,76.25,77.81c17.11,29.17,24.1,49.01,29.94,58.35,5.84,9.33,18.28,28.41,9.74,52.92-8.57,24.51-27.24,49.4-59.93,88.29-32.67,38.92-75.84,73.14-106.57,89.1-30.73,15.94-62.63,25.65-86.76,15.17-24.12-10.51-17.9-34.25-17.11-43.58.77-9.33,6.6-37.74,30.73-37.74s61.46,6.22,75.08-29.56c13.62-35.78,21.78-79.36,35.4-106.6,0,0-87.14-34.61-102.31-97.62,0,0-86.73,73.52-86.73,261.8s40.45,373.44,136.92,479.25c96.47,105.81,273.86,142.37,334.55,153.26Z" fill="{{ gfill }}"></path>
+</svg>
+</div>
+<div ref="{{ figRef }}" style="position:absolute;inset:0;transform-origin:50% 92%">
+<svg viewBox="380 370 1290 1320" style="display:block;width:100%;height:100%;overflow:visible"><g fill="#F87A09"><circle cx="1024.01" cy="1209.76" r="45.12"></circle><path d="M1121.9,1609.39c-9.36-16.86-16.09-69.24-24.2-106.83-8.13-37.61-20.15-77.55-20.15-77.55,0,0,45.11-38.63,56.26-47.99,11.17-9.33,27.77-28.26,26.22-38.64-1.58-10.38-38.66-45.11-54.98-57.84-16.35-12.7-40.98-19.97-46.95-23.08-5.97-3.11-24.89-15.81-24.89-15.81h-18.41s-18.92,12.7-24.89,15.81c-5.97,3.11-30.6,10.38-46.95,23.08-16.32,12.73-53.4,47.46-54.98,57.84-1.56,10.38,15.05,29.3,26.22,38.64,11.14,9.36,56.26,47.99,56.26,47.99,0,0-12.01,39.94-20.15,77.55-8.11,37.59-14.84,89.97-24.2,106.83-9.33,16.86-29.56,36.06-29.56,36.06h63.8s-2.6-14.26,1.56-24.89c4.16-10.63,21.01-42.28,26.7-68.22,5.71-25.94,35.4-94.66,35.4-94.66,0,0,29.68,68.73,35.4,94.66,5.69,25.93,22.54,57.58,26.7,68.22,4.16,10.63,1.56,24.89,1.56,24.89h63.8s-20.22-19.2-29.56-36.06ZM958.54,1381.43c-7.11-8.26-17.49-22.82-23.89-31.95-3.03-4.34-1.5-10.33,3.21-12.73l31.83-15.99s5.71,65.62,5.97,66.89c.26,1.3-6.22,6.5-17.11-6.22ZM1072.35,1387.65c.25-1.28,5.97-66.89,5.97-66.89l31.83,15.99c4.72,2.4,6.25,8.39,3.21,12.73-6.4,9.13-16.78,23.69-23.89,31.95-10.89,12.73-17.37,7.52-17.11,6.22Z"></path></g></svg>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grow":{"editor":"text","default":"1.55"},"tone":{"editor":"select","options":["logo","mint"],"default":"logo"},"$preview":{"width":520,"height":520}}'>
+// The original homepage hero animation, as a part any page can use.
+// The logo artwork exactly as supplied: the teal giant with its own gradient, and the small orange figure standing in front.
+// The giant grows from the figure's feet as the block scrolls up the screen. The figure never changes size.
+class Component extends DCLogic {
+  ref = React.createRef();
+  giantWrap = React.createRef();
+  giantRef = React.createRef();
+  figRef = React.createRef();
+  rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gid = 'sgsGiant' + Math.random().toString(36).slice(2, 8);
+  cur = 0;
+  target = 0;
+  raf = 0;
+  grow() { const g = parseFloat(this.props.grow); return g > 1 ? g : 1.55; }
+  still() { return this.rm || !!(window.SGSMotion && window.SGSMotion.still()); }
+  componentDidMount() {
+    if (this.still()) return;
+    this.measure = () => {
+      const el = this.ref.current; if (!el) return;
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 when the block's top edge reaches the bottom of the screen, 1 once it has travelled most of the way up.
+      const t = (vh - r.top) / (vh * 0.85 + r.height * 0.2);
+      this.target = Math.min(1, Math.max(0, t));
+      if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+    };
+    this.tick = () => {
+      this.raf = 0;
+      const d = this.target - this.cur;
+      this.cur = Math.abs(d) < 0.001 ? this.target : this.cur + d * 0.14;
+      const e = 1 - Math.pow(1 - this.cur, 3);
+      const g = this.giantRef.current;
+      if (g) g.style.transform = 'scale(' + (1 + e * (this.grow() - 1)).toFixed(4) + ')';
+      if (this.cur !== this.target) this.raf = requestAnimationFrame(this.tick);
+    };
+    document.addEventListener('scroll', this.measure, true);
+    window.addEventListener('resize', this.measure);
+    this.boot = setTimeout(this.measure, 150);
+    // Entrance, once, the first time it is seen: the giant rises behind the figure, then the figure pops in.
+    if (window.IntersectionObserver && this.ref.current) {
+      this.io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        this.io.disconnect();
+        const gw = this.giantWrap.current, f = this.figRef.current;
+        if (gw) gw.animate([{ opacity: 0, translate: '0 14%' }, { opacity: 1, translate: '0 0' }], { duration: 1400, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        if (f) f.animate([{ opacity: 0, scale: '0.5' }, { opacity: 1, scale: '1' }], { duration: 700, delay: 500, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' });
+      }, { threshold: 0.2 });
+      this.io.observe(this.ref.current);
+    }
+  }
+  componentWillUnmount() {
+    if (this.measure) { document.removeEventListener('scroll', this.measure, true); window.removeEventListener('resize', this.measure); }
+    clearTimeout(this.boot);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.io) this.io.disconnect();
+  }
+  renderVals() {
+    const g = this.grow();
+    // "logo" is the logo's own gradient. "mint" is the lighter giant from the print work, for sitting on a teal ground.
+    const c = this.props.tone === 'mint' ? ['#F2FDF8', '#D9F5EA', '#B8EBDA', '#A2DDCE', '#8CCFC2', '#7CC4B8', '#6FBAAF'] : ['#B8EBDA', '#8CCFC2', '#5FB2AB', '#3C9B98', '#228B8A', '#138182', '#0E7E80'];
+    return {
+      c0: c[0], c1: c[1], c2: c[2], c3: c[3], c4: c[4], c5: c[5], c6: c[6],
+      gid: this.gid, gfill: 'url(#' + this.gid + ')',
+      ref: this.ref, giantWrap: this.giantWrap, giantRef: this.giantRef, figRef: this.figRef,
+      // The artwork is sized so the fully grown giant just fits the box.
+      artH: (96 / g).toFixed(1) + '%',
+      startScale: this.still() ? g : 1
+    };
+  }
+}
+</script>
+</body>
+</html>

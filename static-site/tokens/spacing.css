@@ -1,0 +1,34 @@
+/* Small Giants Studio spacing, layout, radii and focus. */
+:root {
+  --max-w: 1280px;            /* content width, centred */
+  --gutter-m: 20px;
+  --gutter-t: 32px;
+  --gutter-d: 40px;
+  --section-m: 72px;          /* section padding, top and bottom */
+  --section-t: 96px;
+  --section-d: 128px;
+  --header-h-m: 64px;
+  --header-h-d: 76px;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --radius-s: 12px;           /* thumbnails, small tiles */
+  --radius-m: 20px;           /* cards */
+  --radius-l: 32px;           /* the two path panels */
+  --radius-pill: 999px;
+
+  --button-h: 56px;
+  --button-h-sm: 44px;
+  --line-w: 1.5px;            /* outline buttons, status pills */
+
+  /* Focus: one look for the whole site, an orange ring with an ink ring inside it so it shows on every ground, light or dark */
+  --focus-color: #F59E0B;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}

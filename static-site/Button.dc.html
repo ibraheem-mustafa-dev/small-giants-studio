@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{ aPrimary }}" hint-placeholder-val="{{ true }}">
+<a href="{{ href }}" target="{{ target }}" rel="{{ rel }}" data-part="{{ part }}" onPointerMove="{{ mag }}" onPointerLeave="{{ magOut }}" style="display:inline-flex;align-items:center;gap:{{ gap }};height:{{ h }};padding:{{ padPrimary }};box-sizing:border-box;border-radius:var(--radius-pill);background:var(--orange);color:var(--ink);font-family:var(--font-body);font-size:{{ fs }};font-weight:var(--weight-strong);line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(248,122,9,.7);transition:transform var(--dur) var(--ease-spring), translate .5s var(--ease-out), background-color var(--dur-fast) ease" style-hover="--bx:4px;background:var(--orange-bright);color:var(--ink);transform:scale(1.045)" style-active="transform:scale(.97)">
+<span>{{ label }}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{{ sr }}</span></span>
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;flex:none;width:{{ dot }};height:{{ dot }};border-radius:var(--radius-pill);background:var(--ink);color:var(--orange)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;transform:translateX(var(--bx, 0px));transition:transform var(--dur) var(--ease-spring)"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</a>
+</sc-if>
+<sc-if value="{{ aGhost }}" hint-placeholder-val="{{ false }}">
+<a href="{{ href }}" target="{{ target }}" rel="{{ rel }}" data-part="{{ part }}" style="display:inline-flex;align-items:center;justify-content:center;height:{{ h }};padding:{{ pad }};box-sizing:border-box;border-radius:var(--radius-pill);border:var(--line-w) solid var(--text);background:transparent;color:var(--text);font-family:var(--font-body);font-size:{{ fs }};font-weight:var(--weight-strong);line-height:1;text-decoration:none;white-space:nowrap;transition:transform var(--dur) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--text);color:var(--bg);transform:scale(1.03)" style-active="transform:scale(.97)">{{ label }}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{{ sr }}</span></a>
+</sc-if>
+<sc-if value="{{ bPrimary }}" hint-placeholder-val="{{ false }}">
+<button type="{{ type }}" disabled="{{ off }}" data-part="{{ part }}" onClick="{{ press }}" onPointerMove="{{ mag }}" onPointerLeave="{{ magOut }}" style="display:inline-flex;align-items:center;gap:{{ gap }};height:{{ h }};padding:{{ padPrimary }};box-sizing:border-box;border:0;border-radius:var(--radius-pill);background:var(--orange);color:var(--ink);font-family:var(--font-body);font-size:{{ fs }};font-weight:var(--weight-strong);line-height:1;white-space:nowrap;cursor:pointer;opacity:{{ fade }};box-shadow:0 10px 30px -12px rgba(248,122,9,.7);transition:transform var(--dur) var(--ease-spring), translate .5s var(--ease-out), background-color var(--dur-fast) ease, opacity var(--dur-fast) ease" style-hover="--bx:4px;background:var(--orange-bright);transform:scale(1.045)" style-active="transform:scale(.97)">
+<span>{{ label }}</span>
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;flex:none;width:{{ dot }};height:{{ dot }};border-radius:var(--radius-pill);background:var(--ink);color:var(--orange)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;transform:translateX(var(--bx, 0px));transition:transform var(--dur) var(--ease-spring)"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+</button>
+</sc-if>
+<sc-if value="{{ bGhost }}" hint-placeholder-val="{{ false }}">
+<button type="{{ type }}" data-part="{{ part }}" onClick="{{ press }}" style="display:inline-flex;align-items:center;justify-content:center;height:{{ h }};padding:{{ pad }};box-sizing:border-box;border-radius:var(--radius-pill);border:var(--line-w) solid var(--text);background:transparent;color:var(--text);font-family:var(--font-body);font-size:{{ fs }};font-weight:var(--weight-strong);line-height:1;white-space:nowrap;cursor:pointer;transition:transform var(--dur) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--text);color:var(--bg);transform:scale(1.03)" style-active="transform:scale(.97)">{{ label }}</button>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"version":{"editor":"enum","options":["primary","ghost"],"default":"primary"},"size":{"editor":"enum","options":["md","sm"],"default":"md"},"label":{"editor":"text","default":"Book a free call"},"href":{"editor":"text","default":"/contact"},"type":{"editor":"enum","options":["button","submit"],"default":"button"},"disabled":{"editor":"boolean","default":false},"newTab":{"editor":"boolean","default":false},"dataPart":{"editor":null,"tsType":"string"},"onPress":{"editor":null,"tsType":"() => void"},"$preview":{"width":200,"height":56}}'>
+class Component extends DCLogic {
+  rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  noop = () => {};
+  // Primary only: while the pointer is over the button it leans a little towards it, then settles back.
+  mag = (e) => {
+    if (this.rm || e.pointerType !== 'mouse') return;
+    const el = e.currentTarget, r = el.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) * 0.2;
+    const y = (e.clientY - (r.top + r.height / 2)) * 0.3;
+    el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+  };
+  magOut = (e) => { e.currentTarget.style.translate = '0px 0px'; };
+  renderVals() {
+    const p = this.props;
+    const ver = p.version === 'ghost' ? 'ghost' : 'primary';
+    const sm = p.size === 'sm';
+    const link = !!p.href;
+    const off = p.disabled === true;
+    const tab = p.newTab === true || p.newTab === 'true';
+    return {
+      label: p.label || 'Book a free call',
+      href: p.href || null,
+      target: tab ? '_blank' : null,
+      rel: tab ? 'noopener noreferrer' : null,
+      sr: tab ? ' (opens in a new tab)' : '',
+      part: p.dataPart || null,
+      type: p.type === 'submit' ? 'submit' : 'button',
+      off: off,
+      fade: off ? '.45' : '1',
+      press: p.onPress || this.noop,
+      mag: this.mag,
+      magOut: this.magOut,
+      h: sm ? 'var(--button-h-sm)' : 'var(--button-h)',
+      fs: sm ? '15px' : 'var(--body-m)',
+      padPrimary: sm ? '0 6px 0 18px' : '0 8px 0 26px',
+      pad: sm ? '0 20px' : '0 28px',
+      dot: sm ? '32px' : '40px',
+      gap: sm ? '10px' : '14px',
+      aPrimary: link && ver === 'primary',
+      aGhost: link && ver === 'ghost',
+      bPrimary: !link && ver === 'primary',
+      bGhost: !link && ver === 'ghost'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
-// Refuses a site that breaks what must survive a redesign: the printed QR paths, the MIC stall page and every
-// address search engines and old links know.
+// Refuses a site that breaks what must survive a redesign: the printed QR paths, the MIC Gala page and its two
+// files, and every address search engines and old links know.
 //   node scripts/check-kept.mjs <base url>              e.g. http://localhost:3000 or a Vercel preview URL
-//   node scripts/check-kept.mjs --write-manifest        records public/mic's files after the stall page is re-synced
+//   node scripts/check-kept.mjs --write-manifest        records the files under static-site/mic
 // Checks, each PASS or FAIL, exit 1 on any FAIL:
 // - /hello answers 302 to /mic (a temporary forward, so it can be repointed per event);
-// - /mic and every file under it are served byte-identical to scripts/kept-manifest.json, /mic with its own
-//   Content-Security-Policy that allows the Cal.com calendar;
+// - /mic answers 200, and every file the manifest lists under /mic (the PDF and the contact card the gala leaflet
+//   links) is served byte-identical to scripts/kept-manifest.json;
 // - every address in the manifest's knownUrls answers 200, or a 301/308 that ends on a 200;
 // - every address in sitemap.xml answers 200 directly, and robots.txt answers 200.
 import fs from "node:fs";
@@ -24,7 +24,7 @@ function micFiles(dir, base = dir) {
 }
 
 if (process.argv[2] === "--write-manifest") {
-  const micDir = path.join(root, "public", "mic");
+  const micDir = path.join(root, "static-site", "mic");
   const prev = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
   const mic = Object.fromEntries(micFiles(micDir).sort().map((f) => [f, sha(fs.readFileSync(path.join(micDir, f)))]));
   fs.writeFileSync(manifestPath, JSON.stringify({ knownUrls: prev.knownUrls || [], mic }, null, 2) + "\n");
@@ -62,12 +62,9 @@ const helloTo = hello.headers.get("location") || "";
 record(hello.status === 302 && /\/mic\/?$/.test(new URL(helloTo || "/", base).pathname), "/hello forwards 302 to /mic", `${hello.status} ${helloTo}`);
 
 const mic = await get("/mic");
-const micCsp = mic.headers.get("content-security-policy") || "";
-const micBody = Buffer.from(await mic.arrayBuffer());
-record(mic.status === 200 && sha(micBody) === manifest.mic["index.html"], "/mic serves the stall page unchanged", `${mic.status}`);
-record(micCsp.includes("frame-src https://app.cal.com"), "/mic keeps its own Content-Security-Policy", micCsp.slice(0, 60));
+const micTitle = ((await mic.text()).match(/<title>([^<]*)/) || [])[1] || "";
+record(mic.status === 200 && /MIC/.test(micTitle), "/mic opens the MIC Gala page", `${mic.status} ${micTitle}`);
 for (const [file, hash] of Object.entries(manifest.mic)) {
-  if (file === "index.html") continue;
   const res = await get(`/mic/${file.split("/").map(encodeURIComponent).join("/")}`);
   const body = Buffer.from(await res.arrayBuffer());
   record(res.status === 200 && sha(body) === hash, `/mic/${file} unchanged`, `${res.status}`);

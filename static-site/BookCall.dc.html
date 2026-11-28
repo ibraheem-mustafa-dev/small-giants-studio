@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Book a call</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<!-- SWAP-BOOKING: replace what is inside this section with the Cal.com calendar for smallgiantsstudio/chat. Keep the section and its id. -->
+<section id="book" ref="{{ rootRef }}" aria-label="Book a free 20-minute call" data-part="book-call" style="position:relative;box-sizing:border-box;width:100%;max-width:560px;padding:{{ pad }};border-radius:var(--radius-l);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 40px 80px -40px var(--shadow);font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;gap:20px;scroll-margin-top:calc(var(--header-h-d) + 24px)">
+<div style="display:flex;align-items:center;gap:14px">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--ink);font-family:var(--font-display);font-size:22px;font-weight:var(--weight-display)">I</span>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<h3 style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:var(--h3-m);line-height:1.1;letter-spacing:var(--tracking-heading)">Book a free 20-minute call</h3>
+<p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">With Ibraheem. Video or phone. No hard sell.</p>
+</div>
+</div>
+
+<div id="{{ calId }}" data-part="cal-inline" style="width:100%;min-height:{{ calMin }};overflow:hidden"></div>
+<p aria-live="polite" style="display:{{ waitShow }};margin:-8px 0 0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">{{ waitText }}</p>
+<p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">Prefer a full page? <a href="https://cal.com/smallgiantsstudio/chat" target="_blank" rel="noopener" style="color:var(--link);font-weight:var(--weight-strong)">Book on Cal.com</a></p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":600}}'>
+// Booking card for the Small Giants Studio site: Cal.com's inline calendar for smallgiantsstudio/chat.
+// The loader below is the one Cal.com's Embed dialog gives (the snippet the previous /mic page used). A <script>
+// in the template would not run, so the card loads Cal.com itself once it has drawn. Each card gets its own
+// namespace, because Cal.com supports one inline calendar per namespace and a page can show two cards. The
+// calendar follows the site's light and dark theme: the 'sgs-theme' event re-sends Cal("ui", { theme }).
+const CAL_VARS = {
+  dark: {
+    'cal-brand': '#F59E0B', 'cal-brand-emphasis': '#FBBF24', 'cal-brand-text': '#062A2C', 'cal-brand-accent': '#062A2C', 'cal-brand-subtle': '#8C5A06',
+    'cal-text': '#D5EAE5', 'cal-text-emphasis': '#F4FBF8', 'cal-text-subtle': '#A9D2CB', 'cal-text-muted': '#7FA9A2', 'cal-text-inverted': '#062A2C',
+    'cal-bg': 'transparent', 'cal-bg-emphasis': '#0F4648', 'cal-bg-subtle': '#0B3A3C', 'cal-bg-muted': '#08302F', 'cal-bg-inverted': '#F4FBF8',
+    'cal-border': '#2E5C5A', 'cal-border-emphasis': '#B8EBDA', 'cal-border-subtle': '#24504F', 'cal-border-muted': '#1A4544',
+    'cal-border-booker': 'transparent', 'cal-border-booker-width': '0px'
+  },
+  light: {
+    'cal-brand': '#F59E0B', 'cal-brand-emphasis': '#FBBF24', 'cal-brand-text': '#062A2C', 'cal-brand-accent': '#062A2C', 'cal-brand-subtle': '#FCD9A0',
+    'cal-text': '#2E4A4B', 'cal-text-emphasis': '#0A2E2F', 'cal-text-subtle': '#4B6566', 'cal-text-muted': '#6F8586', 'cal-text-inverted': '#FFF6E5',
+    'cal-bg': 'transparent', 'cal-bg-emphasis': '#F6EAD2', 'cal-bg-subtle': '#FFFDF8', 'cal-bg-muted': '#FBF0DC', 'cal-bg-inverted': '#0A2E2F',
+    'cal-border': '#D9CDB6', 'cal-border-emphasis': '#1F7A7A', 'cal-border-subtle': '#E3D8C2', 'cal-border-muted': '#EEE4D0',
+    'cal-border-booker': 'transparent', 'cal-border-booker-width': '0px'
+  }
+};
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  key = Math.random().toString(36).slice(2, 8);
+  state = { cw: 560, ready: false, failed: false };
+  componentDidMount() {
+    const el = this.rootRef.current;
+    if (!el) return;
+    const read = () => { const w = el.offsetWidth; if (w && Math.abs(w - this.state.cw) > 1) this.setState({ cw: w }); };
+    read();
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(read); this.ro.observe(el); }
+    this.startCal();
+  }
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect();
+    if (this.onTheme) window.removeEventListener('sgs-theme', this.onTheme);
+    clearTimeout(this.slow);
+  }
+  theme() {
+    if (window.SGSScenes) return window.SGSScenes.theme();
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  startCal() {
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    const ns = 'chat' + this.key;
+    const mode = this.theme();
+    window.Cal('init', ns, { origin: 'https://app.cal.com' });
+    const cal = window.Cal.ns[ns];
+    cal('inline', { elementOrSelector: '#sgs-cal-' + this.key, calLink: 'smallgiantsstudio/chat', config: { layout: 'month_view', theme: mode } });
+    cal('ui', { theme: mode, hideEventTypeDetails: true, layout: 'month_view', cssVarsPerTheme: CAL_VARS });
+    cal('on', { action: 'linkReady', callback: () => { clearTimeout(this.slow); this.setState({ ready: true, failed: false }); } });
+    cal('on', { action: 'linkFailed', callback: () => this.setState({ failed: true }) });
+    this.onTheme = () => cal('ui', { theme: this.theme() });
+    window.addEventListener('sgs-theme', this.onTheme);
+    this.slow = setTimeout(() => { if (!this.state.ready) this.setState({ failed: true }); }, 15000);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      rootRef: this.rootRef,
+      calId: 'sgs-cal-' + this.key,
+      calMin: s.ready ? '0px' : '360px',
+      waitShow: s.ready ? 'none' : 'block',
+      waitText: s.failed ? 'The calendar is taking a while. Use the Cal.com link below to book.' : 'Loading the calendar…',
+      pad: s.cw < 420 ? '24px 20px' : '32px'
+    };
+  }
+}
+</script>
+</body>
+</html>

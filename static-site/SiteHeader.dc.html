@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header data-part="site-header" style="position:relative;font-family:var(--font-body);color:var(--text)">
+<div aria-hidden="true" style="position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background-color var(--dur) ease"></div>
+<div style="position:relative;max-width:var(--max-w);margin:0 auto;height:{{ L.h }};padding:0 {{ L.gutter }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px">
+<a href="/" aria-label="Small Giants Studio, home" data-part="header-logo" style="display:flex;align-items:center;flex:none;border-radius:var(--radius-s)"><dc-import name="Logo" height="{{ L.logoH }}" hint-size="170px,48px"></dc-import></a>
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" data-part="header-nav">
+<ul style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px">
+<li><a href="/work" aria-current="{{ cur.work }}" style="display:flex;align-items:center;height:44px;padding:0 14px;border-radius:var(--radius-pill);color:{{ col.work }};font-size:16px;font-weight:600;text-decoration:none;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--line);color:var(--accent)">Work</a></li>
+<li><a href="/services" aria-current="{{ cur.services }}" style="display:flex;align-items:center;height:44px;padding:0 14px;border-radius:var(--radius-pill);color:{{ col.services }};font-size:16px;font-weight:600;text-decoration:none;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--line);color:var(--accent)">Services</a></li>
+<li><a href="/about" aria-current="{{ cur.about }}" style="display:flex;align-items:center;height:44px;padding:0 14px;border-radius:var(--radius-pill);color:{{ col.about }};font-size:16px;font-weight:600;text-decoration:none;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--line);color:var(--accent)">About</a></li>
+<li><a href="/sustainability" aria-current="{{ cur.sustainability }}" style="display:flex;align-items:center;height:44px;padding:0 14px;border-radius:var(--radius-pill);color:{{ col.sustainability }};font-size:16px;font-weight:600;text-decoration:none;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--line);color:var(--accent)">Sustainability</a></li>
+<li><a href="/contact" aria-current="{{ cur.contact }}" style="display:flex;align-items:center;height:44px;padding:0 14px;border-radius:var(--radius-pill);color:{{ col.contact }};font-size:16px;font-weight:600;text-decoration:none;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--line);color:var(--accent)">Contact</a></li>
+</ul>
+</nav>
+</sc-if>
+<div style="display:flex;align-items:center;gap:10px;flex:none">
+<button type="button" aria-label="{{ themeLabel }}" data-part="theme-toggle" onClick="{{ flip }}" style="position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:var(--line-w) solid var(--line);border-radius:var(--radius-pill);background:transparent;color:var(--text);cursor:pointer;overflow:hidden;transition:background-color var(--dur-fast) ease, transform var(--dur) var(--ease-spring)" style-hover="background:var(--line);transform:rotate(18deg)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;opacity:{{ sunOn }};transform:{{ sunT }};transition:opacity var(--dur) ease, transform var(--dur-slow) var(--ease-spring)"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"></path></svg>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;opacity:{{ moonOn }};transform:{{ moonT }};transition:opacity var(--dur) ease, transform var(--dur-slow) var(--ease-spring)"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"></path></svg>
+</button>
+<sc-if value="{{ showCta }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Button" version="primary" size="sm" label="Book a free call" href="/contact" data-part="header-cta" hint-size="186px,44px"></dc-import>
+</sc-if>
+<sc-if value="{{ burger }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Open menu" aria-expanded="{{ openStr }}" aria-controls="sgs-menu" data-part="menu-button" onClick="{{ openMenu }}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;border:var(--line-w) solid var(--text);border-radius:var(--radius-pill);background:transparent;color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur) var(--ease-spring)" style-hover="--b1:20px;--b2:12px;--bs:4px;background:var(--text);color:var(--bg);transform:scale(1.06)" style-active="transform:scale(.88)"><span aria-hidden="true" style="display:block;width:var(--b1, 14px);height:2px;border-radius:2px;background:currentColor;transform:translateX(calc(var(--bs, 0px) * -1));transition:width var(--dur) var(--ease-spring), transform var(--dur) var(--ease-spring)"></span><span aria-hidden="true" style="display:block;width:var(--b2, 14px);height:2px;border-radius:2px;background:currentColor;transform:translateX(var(--bs, 0px));transition:width var(--dur) var(--ease-spring), transform var(--dur) var(--ease-spring)"></span></button>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ burger }}" hint-placeholder-val="{{ false }}">
+<div id="sgs-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="{{ hidden }}" data-part="menu-drawer" onKeyDown="{{ onKey }}" style="position:fixed;inset:0;z-index:60;clip-path:{{ clip }};visibility:{{ vis }};transition:clip-path .7s var(--ease-out), visibility 0s linear {{ visDelay }};background:var(--bg);color:var(--text);display:flex;flex-direction:column;gap:28px;padding:0 {{ L.gutter }} 32px;box-sizing:border-box;overflow-y:auto">
+<div style="display:flex;align-items:center;justify-content:space-between;height:{{ L.h }};flex:none">
+<dc-import name="Logo" height="{{ L.logoH }}" hint-size="170px,48px"></dc-import>
+<button type="button" ref="{{ closeRef }}" aria-label="Close menu" data-part="menu-close" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:var(--line-w) solid var(--text);border-radius:var(--radius-pill);background:transparent;color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--text);color:var(--bg)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+</div>
+<nav aria-label="Menu">
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="border-bottom:1px solid var(--line);opacity:{{ liOp }};transform:{{ liT }};transition:opacity .5s ease {{ d1 }}, transform .7s var(--ease-out) {{ d1 }}"><a href="/work" style="display:block;padding:16px 0;color:var(--text);font-family:var(--font-display);font-weight:var(--weight-display);font-size:38px;line-height:1;letter-spacing:var(--tracking-heading);text-decoration:none;transition:color var(--dur-fast) ease, padding var(--dur) var(--ease-out)" style-hover="color:var(--accent);padding-left:10px">Work</a></li>
+<li style="border-bottom:1px solid var(--line);opacity:{{ liOp }};transform:{{ liT }};transition:opacity .5s ease {{ d2 }}, transform .7s var(--ease-out) {{ d2 }}"><a href="/services" style="display:block;padding:16px 0;color:var(--text);font-family:var(--font-display);font-weight:var(--weight-display);font-size:38px;line-height:1;letter-spacing:var(--tracking-heading);text-decoration:none;transition:color var(--dur-fast) ease, padding var(--dur) var(--ease-out)" style-hover="color:var(--accent);padding-left:10px">Services</a></li>
+<li style="border-bottom:1px solid var(--line);opacity:{{ liOp }};transform:{{ liT }};transition:opacity .5s ease {{ d3 }}, transform .7s var(--ease-out) {{ d3 }}"><a href="/about" style="display:block;padding:16px 0;color:var(--text);font-family:var(--font-display);font-weight:var(--weight-display);font-size:38px;line-height:1;letter-spacing:var(--tracking-heading);text-decoration:none;transition:color var(--dur-fast) ease, padding var(--dur) var(--ease-out)" style-hover="color:var(--accent);padding-left:10px">About</a></li>
+<li style="border-bottom:1px solid var(--line);opacity:{{ liOp }};transform:{{ liT }};transition:opacity .5s ease {{ d4 }}, transform .7s var(--ease-out) {{ d4 }}"><a href="/sustainability" style="display:block;padding:16px 0;color:var(--text);font-family:var(--font-display);font-weight:var(--weight-display);font-size:38px;line-height:1;letter-spacing:var(--tracking-heading);text-decoration:none;transition:color var(--dur-fast) ease, padding var(--dur) var(--ease-out)" style-hover="color:var(--accent);padding-left:10px">Sustainability</a></li>
+<li style="border-bottom:1px solid var(--line);opacity:{{ liOp }};transform:{{ liT }};transition:opacity .5s ease {{ d5 }}, transform .7s var(--ease-out) {{ d5 }}"><a href="/contact" style="display:block;padding:16px 0;color:var(--text);font-family:var(--font-display);font-weight:var(--weight-display);font-size:38px;line-height:1;letter-spacing:var(--tracking-heading);text-decoration:none;transition:color var(--dur-fast) ease, padding var(--dur) var(--ease-out)" style-hover="color:var(--accent);padding-left:10px">Contact</a></li>
+</ul>
+</nav>
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+<dc-import name="Button" version="primary" label="Book a free call" href="/contact" data-part="menu-cta" hint-size="216px,56px"></dc-import>
+<p style="margin:0;font-size:var(--body-m);line-height:var(--leading-body);color:var(--text-muted)">Free 20-minute call. No hard sell.</p>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","work","services","about","sustainability","contact"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
+class Component extends DCLogic {
+  state = { w: window.innerWidth, open: false, theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' };
+  closeRef = React.createRef();
+  componentDidMount() {
+    this.onResize = () => {
+      const w = window.innerWidth;
+      if (w === this.state.w) return;
+      this.setState({ w: w, open: w >= 1024 ? false : this.state.open });
+    };
+    this.onTheme = () => { this.setState({ theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' }); };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('sgs-theme', this.onTheme);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('sgs-theme', this.onTheme);
+  }
+  // Light and dark: the choice is kept for the next visit.
+  flip = () => {
+    const next = this.state.theme === 'light' ? 'dark' : 'light';
+    if (window.SGSScenes) window.SGSScenes.setTheme(next);
+    else { document.documentElement.setAttribute('data-theme', next); this.setState({ theme: next }); }
+  };
+  openMenu = () => {
+    this.setState({ open: true });
+    setTimeout(() => { const b = this.closeRef.current; if (b) b.focus(); }, 120);
+  };
+  closeMenu = () => { this.setState({ open: false }); };
+  onKey = (e) => { if (e.key === 'Escape') this.closeMenu(); };
+  renderVals() {
+    const w = this.state.w;
+    const phone = w < 768;
+    const desktop = w >= 1024;
+    const light = this.state.theme === 'light';
+    const current = this.props.current || 'home';
+    const open = this.state.open && !desktop;
+    const cur = {}, col = {};
+    ['work', 'services', 'about', 'sustainability', 'contact'].forEach((k) => {
+      cur[k] = current === k ? 'page' : null;
+      col[k] = current === k ? 'var(--accent)' : 'var(--text)';
+    });
+    return {
+      desktop: desktop,
+      burger: !desktop,
+      showCta: !phone,
+      open: this.state.open && !desktop,
+      hidden: open ? 'false' : 'true',
+      clip: open ? 'circle(160% at calc(100% - 46px) 36px)' : 'circle(0px at calc(100% - 46px) 36px)',
+      vis: open ? 'visible' : 'hidden',
+      visDelay: open ? '0s' : '.7s',
+      liOp: open ? '1' : '0',
+      liT: open ? 'translateY(0)' : 'translateY(26px)',
+      d1: open ? '.16s' : '0s', d2: open ? '.22s' : '0s', d3: open ? '.28s' : '0s', d4: open ? '.34s' : '0s', d5: open ? '.40s' : '0s',
+      openStr: this.state.open ? 'true' : 'false',
+      openMenu: this.openMenu,
+      closeMenu: this.closeMenu,
+      onKey: this.onKey,
+      closeRef: this.closeRef,
+      flip: this.flip,
+      themeLabel: light ? 'Switch to dark theme' : 'Switch to light theme',
+      sunOn: light ? '0' : '1',
+      moonOn: light ? '1' : '0',
+      sunT: light ? 'rotate(90deg) scale(.4)' : 'rotate(0deg) scale(1)',
+      moonT: light ? 'rotate(0deg) scale(1)' : 'rotate(-90deg) scale(.4)',
+      cur: cur,
+      col: col,
+      L: {
+        h: phone ? 'var(--header-h-m)' : 'var(--header-h-d)',
+        gutter: phone ? 'var(--gutter-m)' : desktop ? 'var(--gutter-d)' : 'var(--gutter-t)',
+        logoH: phone ? '38px' : '48px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
