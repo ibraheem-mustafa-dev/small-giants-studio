@@ -4,9 +4,11 @@
 Website for Small Giants Studio — a Birmingham-based digital transformation consultancy founded by Ibraheem Mustafa. Serves UK SMEs, charities, and social enterprises.
 
 **Domain:** smallgiantsstudio.co.uk
-**Stack:** Next.js 16 + Tailwind CSS v4 (deployed to Vercel)
+**The live site is `static-site/` (since 2026-11-28):** the Claude Design build, a static site with no build step. Its pages fetch the `*.dc.html` components by those exact names, so never rename, minify or tidy its files; words live in each page's `.html` (or the matching `*.dc.html`) and again in its plain copy (`<div id="sgs-static">`), and both want the same edit. `site-config.js` holds the form endpoint. The contact form posts to `static-site/api/contact.js` (drops hidden-field spam, passes the message to Formspree form `xeeloran`); the booking card (`BookCall.dc.html`) is Cal.com's inline calendar for `smallgiantsstudio/chat`; `/mic` is `mic.html` with its PDF and contact card in `static-site/mic/`; `/hello` is a temporary 302 to `/mic` in `static-site/vercel.json`. Printed QR codes depend on `/hello`, `/mic` and those two files, so never remove them.
 
-**Deploying:** pushing to GitHub does not deploy (Vercel blocks git deployments for this project). After pushing, deploy from this folder with `npx vercel --prod` (CLI signed in as `ibraheem-mustafa-dev`). `/mic` is the MIC gala stall page (static files in `public/mic`, copied in from `small-giants-business/02-marketing/mic-gala-2026/deploy/sync-to-site.py`) and `/hello` is a temporary 302 to it: printed QR codes depend on both, so never remove them.
+**Deploying:** from `static-site/` only: `cd static-site && npx vercel deploy --prod` (CLI signed in as `ibraheem-mustafa-dev`; pushing to GitHub does not deploy). The repo root is no longer linked to Vercel (its link was moved to `.vercel.old-nextjs-site/`), so a deploy from the root cannot put the old Next.js site back by accident. Then check: `node scripts/check-kept.mjs https://smallgiantsstudio.co.uk` and `node scripts/check-static-site.mjs https://smallgiantsstudio.co.uk` (both exit 0). Rollback: `npx vercel promote <earlier deployment url>` from `static-site/` (the last Next.js deployment is `https://small-giants-studio-lxa3t2501-ibraheem-mustafas-projects.vercel.app`).
+
+**The Next.js app at the repo root** (`app/`, `components/`, `public/`) is the previous site, kept until Bean decides to remove it; it is not deployed.
 **Status:** Phases 1-5 complete. Design Overhaul (March 2026) complete.
 
 ---
