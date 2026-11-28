@@ -1,0 +1,35 @@
+{
+  "knownUrls": [
+    "/",
+    "/about",
+    "/services",
+    "/work",
+    "/insights",
+    "/sustainability",
+    "/contact",
+    "/privacy-policy",
+    "/terms-of-service",
+    "/privacy",
+    "/terms"
+  ],
+  "mic": {
+    "ai-cheat-sheet-mic-gala-2026.pdf": "a818173f75e262a93619fad9486805c122f4a05674dd82248e555d2d01b4f6d4",
+    "assets/app.js": "14e8ecd789b34f7bc3927e15905aad61511721aa4d877309b5068d5bb7fe1291",
+    "assets/cal-embed.js": "ddcd564ec4e0f4fb2a62f3c0d4f9a2c574f0afcd870da70ec59486c8e2eaff80",
+    "assets/fonts/figtree-var.woff2": "8e39c91f329b9bc45a1219e1585331ab22496524e7f687dda59636f464ebd51d",
+    "assets/fonts/fraunces-600.woff2": "88d330beabf19aeae1c8e9f11042bb92b4680e4fe8b4822dcbf5812831ea933d",
+    "assets/fonts/fraunces-italic-600.woff2": "9b733ff6bb0b72906d222bc81f8ebb7bd4e1d92e2d99b442e8e7b6defaa36007",
+    "assets/giant-mark-onsgs.svg": "08836b4499f411aa9822c0df5facd72177dd241bacceb757f29855ee1737bc31",
+    "assets/girih.svg": "e13661249e3690621786f07822a03ddb23e5ce1c586e455a2d0ad7d40b5861c4",
+    "assets/headshot-teal.png": "40fb5743495af65243736fe06fcec82a49be63535937da830bac8f727d1ab846",
+    "assets/logo-horizontal-onteal.svg": "8a2da982d13271f461f999093776c0170fa739b704b9329ec642b55253649e6d",
+    "assets/print.css": "a515ea4ee0205f8f09ca442af3acdf3bab1eefa9076f113240ada884071062e5",
+    "assets/qr-mic-brand.svg": "e34fd2431df2a29d3e14145e05fe2cef9fa5e60304aaa0a58c52ec46d2a3d695",
+    "assets/style.css": "79e9fbe5e792d95f990989fa31b9fc58c60e9e477e62bce60440de978a03537c",
+    "assets/work/eye-care-birmingham.jpg": "ce2b8c48cb1cccea2f6ccb20f608948c371fb1b83c2cbc4f305172f2e5432fff",
+    "assets/work/indus-foods.jpg": "d028b6208e01241973bbf52ee978d842683fe2a1a78e89233a2d75fe5515a9d3",
+    "assets/work/mamas-munches.jpg": "91decc29a2e67330e7d778dc2b79636500aa24ac3e3a83e015dbfc89c1198aff",
+    "ibraheem-mustafa.vcf": "8e3c52c3c294288d461fa3d12610b8ec2c122d2ca60f53aede79f5a7f73b4782",
+    "index.html": "d6441090647d18e203f6fbab77dd1d40fffb285b3bf7410eb30dc56cc06d05a2"
+  }
+}
