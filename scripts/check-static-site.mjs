@@ -84,6 +84,8 @@ for (const width of [375, 1440]) {
     }, null, { timeout: 30000 }).then(() => true).catch(() => false);
     const height = await page.evaluate(() => Math.round(document.querySelector("#book [data-part=cal-inline] iframe")?.getBoundingClientRect().height || 0));
     const frame = page.frameLocator("#book [data-part=cal-inline] iframe").first();
+    // The frame reaches its height before Cal.com draws the month, so wait for the day buttons themselves.
+    if (ok) await frame.locator('[data-testid="day"]').first().waitFor({ timeout: 30000 }).catch(() => {});
     const days = ok ? await frame.locator('[data-testid="day"]').count().catch(() => 0) : 0;
     record(ok && days > 0, `Cal.com calendar on /contact at ${width} in ${theme}`, `height ${height}px, ${days} day buttons`);
     await page.waitForTimeout(1500);
