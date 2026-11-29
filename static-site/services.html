@@ -258,6 +258,7 @@
 <ul><li><a href="mailto:hello@smallgiantsstudio.co.uk">hello@smallgiantsstudio.co.uk</a></li>
 <li><a href="tel:+447424449555">07424 449555</a></li>
 <li><a href="https://www.linkedin.com/in/ibraheem-mustafa">Ibraheem on LinkedIn</a></li>
+<li><a href="https://www.linkedin.com/company/small-giants-studio/">Small Giants Studio on LinkedIn</a></li>
 <li>Birmingham, UK</li>
 </ul>
 <p>© 2026 Small Giants Studio Ltd. Registered in England and Wales (16959564).</p>
@@ -397,7 +398,7 @@ img{display:block;max-width:100%}
 <div data-reveal="" style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
 <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
 <div style="border-top:1px solid var(--line)">
-<h3 style="margin:0"><button type="button" aria-expanded="{{ f.open }}" aria-controls="{{ f.id }}" onClick="{{ f.toggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 0;border:0;background:transparent;text-align:left;cursor:pointer;font-family:var(--font-display);font-weight:400;font-size:{{ L.h4 }};line-height:1.2;letter-spacing:-.015em;color:var(--text);transition:color var(--dur-fast) ease" style-hover="color:var(--accent)">{{ f.q }}<span aria-hidden="true" style="flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:var(--line-w) solid var(--line);color:var(--accent);transform:rotate({{ f.rot }});transition:transform var(--dur) var(--ease-out)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></button></h3>
+<h3 style="margin:0"><button type="button" aria-expanded="{{ f.open }}" aria-controls="{{ f.id }}" onClick="{{ f.toggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 0;border:0;background:transparent;text-align:left;cursor:pointer;font-family:var(--font-display);font-weight:400;font-size:{{ L.h4 }};line-height:1.2;letter-spacing:-.015em;color:var(--text);transition:color var(--dur-fast) ease" style-hover="color:var(--hover)">{{ f.q }}<span aria-hidden="true" style="flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:var(--line-w) solid var(--line);color:var(--accent);transform:rotate({{ f.rot }});transition:transform var(--dur) var(--ease-out)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"></path></svg></span></button></h3>
 <sc-if value="{{ f.isOpen }}" hint-placeholder-val="{{ false }}">
 <p id="{{ f.id }}" style="margin:0;font-size:{{ L.body }};line-height:var(--leading-body);color:var(--text-body);padding:0 52px 22px 0;max-width:640px">{{ f.a }}</p>
 </sc-if>

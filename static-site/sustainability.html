@@ -108,6 +108,7 @@
 <ul><li><a href="mailto:hello@smallgiantsstudio.co.uk">hello@smallgiantsstudio.co.uk</a></li>
 <li><a href="tel:+447424449555">07424 449555</a></li>
 <li><a href="https://www.linkedin.com/in/ibraheem-mustafa">Ibraheem on LinkedIn</a></li>
+<li><a href="https://www.linkedin.com/company/small-giants-studio/">Small Giants Studio on LinkedIn</a></li>
 <li>Birmingham, UK</li>
 </ul>
 <p>© 2026 Small Giants Studio Ltd. Registered in England and Wales (16959564).</p>
@@ -154,10 +155,10 @@ img{display:block;max-width:100%}
 </div>
 <div data-reveal="" style="display:flex;flex-direction:column;gap:16px;max-width:560px">
 <p style="margin:0;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty">Nobody asked me to, and it isn't in a marketing plan. It just felt wrong to build things for a living and leave nothing growing. Alhamdulillah that I get to do it at all.</p>
-<!-- SWAP-EVERTREEN: the Evertreen forest embed goes inside the div below. On the current site it is an iframe of https://www.evertreen.com/forest/697950af3dc86?iframe=1 -->
-<div data-part="evertreen-embed"><iframe src="https://www.evertreen.com/forest/697950af3dc86?iframe=1" title="Small Giants Studio's Evertreen forest: every tree planted through a client project" loading="lazy" width="560" height="800" style="display:block;width:100%;height:800px;border:0;border-radius:var(--radius-l);background:var(--surface)"></iframe></div>
 </div>
 </div>
+<!-- SWAP-EVERTREEN: the forest is its own full-width row. Its frame cannot report its height, so the page sets it from the frame's width (evHeight); no inner scrollbar. -->
+<div data-part="evertreen-embed" ref="{{ evRef }}" data-reveal="" style="width:100%"><iframe src="https://www.evertreen.com/forest/697950af3dc86?iframe=1" title="Small Giants Studio's Evertreen forest: every tree planted through a client project" loading="lazy" scrolling="no" width="1200" height="{{ evH }}" style="display:block;width:100%;height:{{ evH }}px;border:0;border-radius:var(--radius-l);background:var(--surface);overflow:hidden"></iframe></div>
 <div aria-hidden="true" data-part="forest-art" style="position:relative;height:{{ L.forestH }};margin:0 calc(-1 * {{ L.gutter }})">
 <div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--teal);border-radius:50% 50% 0 0 / 100% 100% 0 0;transform:scaleX(1.3)"></div>
 <sc-for list="{{ trees }}" as="t" hint-placeholder-count="16">
@@ -308,6 +309,22 @@ class Component extends DCLogic {
     this._trees = out;
     return out;
   }
+  // The Evertreen forest page's own height at each frame width, measured 2026-11-29 (its layout steps at 577, 769
+  // and 1000px), plus a little room, so the frame shows it all without a scrollbar of its own.
+  evHeight(w) {
+    if (!w) return 1910;
+    if (w >= 1000) return 1420;
+    if (w >= 769) return Math.round(2150 + (w - 769) * 0.3);
+    if (w >= 577) return 2000;
+    return 1910;
+  }
+  evRef = (el) => {
+    if (!el || this.evRo || !window.ResizeObserver) return;
+    const read = () => { const w = el.offsetWidth; if (w && w !== this.state.evW) this.setState({ evW: w }); };
+    this.evRo = new ResizeObserver(read);
+    this.evRo.observe(el);
+    read();
+  };
   renderVals() {
     const b = this.base(), v = b.v, L = b.L;
     Object.assign(L, {
@@ -316,7 +333,7 @@ class Component extends DCLogic {
       forestH: v('260px', '380px', '480px'),
       figH: v('90px', '120px', '150px')
     });
-    return { rootRef: this.rootRef, trees: this.trees(), L: L };
+    return { rootRef: this.rootRef, trees: this.trees(), L: L, evRef: this.evRef, evH: String(this.evHeight(this.state.evW)) };
   }
 }
 </script>

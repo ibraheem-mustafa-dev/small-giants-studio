@@ -32,6 +32,7 @@
   --accent: #B8EBDA;              /* eyebrows, small highlights */
   --accent-em: #FBBF24;           /* emphasised words in large headings */
   --link: #B8EBDA;
+  --hover: #F59E0B;               /* text and link hover: bright amber, readable on the dark ground */
   --line: rgba(184, 235, 218, .18);
   --glass: rgba(6, 42, 44, .78);  /* header bar, cards floating over a 3D scene */
   --shadow: rgba(0, 0, 0, .45);
@@ -48,6 +49,7 @@ html[data-theme="light"] {
   --accent: #1F7A7A;
   --accent-em: #1F7A7A;
   --link: #9A4A04;                /* amber is too pale for text on cream, so links use this deeper cut */
+  --hover: #1F7A7A;
   --line: rgba(10, 46, 47, .16);
   --glass: rgba(255, 246, 229, .82);
   --shadow: rgba(10, 46, 47, .22);
