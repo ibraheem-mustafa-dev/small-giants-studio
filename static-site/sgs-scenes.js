@@ -6,6 +6,108 @@
 
   var root = document.documentElement;
 
+  /* Analytics, only with consent (UK PECR; Google's "basic" consent mode). Consent defaults to denied, and Google Tag
+     Manager (SGS_SITE.gtmId) is not loaded at all until the visitor presses Accept, so nothing reaches Google before
+     that. The choice is kept in localStorage (sg_consent_v1), a Reject too, so the banner does not keep asking.
+     "Cookie settings" (any link to #cookie-settings, in the footer) reopens it; rejecting after accepting deletes the
+     _ga cookies and reloads so GTM stops. sgTrack(event, params) pushes an event only when consent was given:
+     generate_lead from the contact form and Cal.com bookings, booking_view when the calendar is first seen. */
+  (function () {
+    var cfg = window.SGS_SITE || {};
+    var KEY = 'sg_consent_v1', loaded = false, banner = null;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    if (!window.gtag) window.gtag = gtag;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    function read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+    function loadGtm() {
+      if (loaded || !cfg.gtmId) return;
+      loaded = true;
+      gtag('js', new Date());
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.gtmId);
+      document.head.appendChild(sc);
+    }
+    function clearGa() {
+      var parts = location.hostname.split('.');
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat)/.test(name)) return;
+        document.cookie = name + '=; Max-Age=0; path=/';
+        for (var i = 0; i < parts.length - 1; i++) document.cookie = name + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+      });
+    }
+    function lift(px) { root.style.setProperty('--sgs-float-lift', px ? px + 'px' : '0px'); }
+    function hide() {
+      if (!banner) return;
+      banner.hidden = true;
+      lift(0);
+    }
+    function show(focus) {
+      if (!document.body) return;
+      if (!banner) {
+        var st = document.createElement('style');
+        st.setAttribute('data-sgs', 'cookies');
+        st.textContent = '.sgs-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:55;box-sizing:border-box;max-width:460px;padding:20px;border-radius:20px;background:var(--surface,#0B3A3C);color:var(--text-body,#D5EAE5);border:1px solid var(--line,rgba(184,235,218,.18));box-shadow:0 24px 60px -20px rgba(0,0,0,.55);font-family:var(--font-body,system-ui,sans-serif);font-size:15px;line-height:1.5}' +
+          '.sgs-cookie[hidden]{display:none}.sgs-cookie p{margin:0 0 14px}.sgs-cookie strong{display:block;margin-bottom:4px;color:var(--text,#F4FBF8);font-family:var(--font-display,Georgia,serif);font-size:19px}' +
+          '.sgs-cookie a{color:var(--link,#B8EBDA);font-weight:700}.sgs-cookie a:hover{color:var(--hover,#F59E0B)}.sgs-cookie__b{display:flex;gap:10px}' +
+          '.sgs-cookie button{flex:1;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--orange,#F59E0B);background:transparent;color:var(--text,#F4FBF8);font:inherit;font-weight:700;cursor:pointer}' +
+          '.sgs-cookie button:hover{background:var(--orange,#F59E0B);color:var(--ink,#062A2C)}.sgs-cookie button:focus-visible{outline:3px solid var(--text,#F4FBF8);outline-offset:2px}' +
+          '@media (min-width:768px){.sgs-cookie{left:28px;right:auto;bottom:28px}}@media print{.sgs-cookie{display:none}}';
+        document.head.appendChild(st);
+        banner = document.createElement('div');
+        banner.className = 'sgs-cookie';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Cookie choice');
+        banner.setAttribute('data-part', 'cookie-banner');
+        banner.innerHTML = '<p><strong>Cookies</strong>Can I use Google Analytics cookies to see which pages are useful? They stay off unless you say yes. <a href="/privacy-policy#cookies">Privacy policy</a></p>' +
+          '<div class="sgs-cookie__b"><button type="button" data-consent="denied">Reject</button><button type="button" data-consent="granted">Accept</button></div>';
+        banner.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('button[data-consent]');
+          if (!b) return;
+          window.sgConsent.set(b.getAttribute('data-consent'));
+          hide();
+        });
+        document.body.appendChild(banner);
+      }
+      banner.hidden = false;
+      lift(window.innerWidth < 768 ? banner.offsetHeight + 12 : 0);
+      if (focus) { var first = banner.querySelector('button'); if (first) first.focus(); }
+    }
+    window.sgConsent = {
+      get: function () { var c = read(); return c ? c.analytics : null; },
+      set: function (v) {
+        v = v === 'granted' ? 'granted' : 'denied';
+        try { localStorage.setItem(KEY, JSON.stringify({ analytics: v, ts: Date.now() })); } catch (e) {}
+        gtag('consent', 'update', { analytics_storage: v });
+        if (v === 'granted') loadGtm();
+        else { clearGa(); if (loaded) location.reload(); }
+      },
+      open: function () { show(true); }
+    };
+    window.sgTrack = function (event, params) {
+      if (window.sgConsent.get() !== 'granted') return;
+      var o = params || {};
+      o.event = event;
+      window.dataLayer.push(o);
+    };
+    if (window.sgConsent.get() === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      loadGtm();
+    }
+    function ready() {
+      if (window.sgConsent.get() === null) show(false);
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href="#cookie-settings"]');
+        if (!a) return;
+        e.preventDefault();
+        show(true);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  })();
+
   /* Entrance animations start a moment after the page first paints, so an element would show, vanish and then fade
      in. While JavaScript runs (the head script's "js" class) and motion is allowed, every [data-reveal] and
      [data-enter] stays hidden from the first paint until Motion.attach hands it to its animation (data-revealed).

@@ -4,8 +4,9 @@
 // errors or failed requests, nothing is fetched from a host outside the allowed list (Cal.com and Evertreen are the
 // only outside hosts), the display font loads and nothing overflows sideways. Then the behaviours DEPLOY.md lists:
 // the phone menu, the theme switch and that it is remembered, the Cal.com calendar on /contact in both themes,
-// the Evertreen forest, /services#seo-geo, the 404 page, the Home film, a Services video, and on /mic the Copy
-// button, the PDF, the contact card and the MIC draft link. Prints PASS or FAIL per check; exit 1 on any FAIL.
+// the Evertreen forest, /services#seo-geo, the 404 page, the Home film, a Services video, on /mic the Copy
+// button, the PDF, the contact card and the MIC draft link, and the cookie banner: nothing reaches Google before
+// Accept, Reject is remembered, Cookie settings reopens it, Accept loads GTM and a form send pushes generate_lead. Prints PASS or FAIL per check; exit 1 on any FAIL.
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -25,7 +26,8 @@ const record = (ok, what, detail = "") => { results.push({ ok, what, detail }); 
 const browser = await chromium.launch();
 async function open(url, { width, theme }) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 812 : 900 }, permissions: ["clipboard-read", "clipboard-write"] });
-  await ctx.addInitScript((t) => { try { if (!sessionStorage.getItem("sgs-check")) { localStorage.setItem("sgs-theme", t); sessionStorage.setItem("sgs-check", "1"); } } catch (e) {} }, theme);
+  // The page sweep answers the cookie banner (Reject) so it covers nothing; the consent checks below start fresh.
+  await ctx.addInitScript((t) => { try { if (!sessionStorage.getItem("sgs-check")) { localStorage.setItem("sgs-theme", t); localStorage.setItem("sg_consent_v1", JSON.stringify({ analytics: "denied", ts: 1 })); sessionStorage.setItem("sgs-check", "1"); } } catch (e) {} }, theme);
   const page = await ctx.newPage();
   const errors = [], outside = [], failed = [];
   // A page's raw template is parsed once before it draws, so the browser asks for image addresses that are still
@@ -213,6 +215,52 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   await ctx.close();
 }
 
+
+// Cookie banner and analytics consent (the contact endpoint is stubbed, so no real message is sent).
+const consentOut = [];
+async function ctxFor(w) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 850 } });
+  const google = [];
+  ctx.on("request", (r) => { if (/googletagmanager|google-analytics/.test(r.url())) google.push(r.url().slice(0, 70)); });
+  await ctx.route("**/api/contact", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }));
+  return { ctx, google };
+}
+// 1-2: fresh visit at 375, banner and lift, then Reject.
+{
+  const { ctx, google } = await ctxFor(375); const p = await ctx.newPage();
+  await p.goto(base + "/", { waitUntil: "load" }); await p.waitForTimeout(1500);
+  const shown = await p.locator('[data-part="cookie-banner"]').isVisible();
+  const lift = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--sgs-float-lift"));
+  const wa = await p.locator('[data-part="whatsapp-float"]').boundingBox(); const bn = await p.locator('[data-part="cookie-banner"]').boundingBox();
+  const overlap = wa && bn && wa.y + wa.height > bn.y;
+  await p.screenshot({ path: "E:/sgs-tmp/sgs-fixes/banner-375.png" });
+  await p.click('[data-part="cookie-banner"] button[data-consent="denied"]'); await p.waitForTimeout(400);
+  await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1200);
+  const again = await p.locator('[data-part="cookie-banner"]').count();
+  consentOut.push(["fresh visit shows the banner", shown], ["WhatsApp lifted above it on a phone (" + lift.trim() + ")", !overlap], ["after Reject and reload: no banner", again === 0], ["no Google request after Reject", google.length === 0]);
+  // Cookie settings reopens
+  await p.locator('a[href="#cookie-settings"]').first().scrollIntoViewIfNeeded(); await p.locator('a[href="#cookie-settings"]').first().click(); await p.waitForTimeout(300);
+  consentOut.push(["Cookie settings reopens the banner", await p.locator('[data-part="cookie-banner"]').isVisible()]);
+  await ctx.close();
+}
+// 3-5: Accept at 1440, GTM loads, form lead pushed.
+{
+  const { ctx, google } = await ctxFor(1440); const p = await ctx.newPage();
+  await p.goto(base + "/contact", { waitUntil: "load" }); await p.waitForTimeout(1500);
+  const before = google.length;
+  await p.screenshot({ path: "E:/sgs-tmp/sgs-fixes/banner-1440.png" });
+  await p.click('[data-part="cookie-banner"] button[data-consent="granted"]'); await p.waitForTimeout(2500);
+  consentOut.push(["nothing from Google before Accept", before === 0], ["GTM loads after Accept", google.some((u) => /gtm\.js\?id=GTM-TVZZV596/.test(u))]);
+  const f = p.locator('form[data-part="contact-form"]');
+  await f.locator('input[name="name"]').fill("Test"); await f.locator('input[name="email"]').fill("test@example.com"); await f.locator('textarea[name="message"]').fill("test");
+  await f.locator('button[type="submit"]').click(); await p.waitForTimeout(1500);
+  const lead = await p.evaluate(() => window.dataLayer.filter((x) => x && x.event === "generate_lead").map((x) => x.lead_source));
+  consentOut.push(["form send pushes generate_lead (contact_form)", lead.includes("contact_form")]);
+  await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1500);
+  consentOut.push(["accepted visitor: no banner, GTM loads again", (await p.locator('[data-part="cookie-banner"]').count()) === 0 && google.filter((u) => /gtm\.js/.test(u)).length >= 2]);
+  await ctx.close();
+}
+for (const [what, ok] of consentOut) record(ok, "consent: " + what);
 await browser.close();
 const failed = results.filter((r) => !r.ok);
 console.log(`${results.length - failed.length} of ${results.length} checks pass on ${base}; screenshots in ${shots}`);

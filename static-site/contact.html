@@ -328,7 +328,7 @@ class Component extends DCLogic {
     this.busy = true;
     fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then((r) => (r.ok ? r.json().catch(() => ({ ok: true })) : Promise.reject(new Error('send failed'))))
-      .then((j) => { if (j && j.ok === false) throw new Error('send refused'); this.busy = false; this.setState({ sent: true, viaEmail: false }); })
+      .then((j) => { if (j && j.ok === false) throw new Error('send refused'); this.busy = false; this.setState({ sent: true, viaEmail: false }); if (window.sgTrack) window.sgTrack('generate_lead', { lead_source: 'contact_form', interests: data.interests.join(', ') }); })
       .catch(byEmail);
   };
   renderVals() {

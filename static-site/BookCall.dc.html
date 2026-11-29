@@ -88,6 +88,9 @@ class Component extends DCLogic {
     cal('ui', { theme: mode, hideEventTypeDetails: true, layout: 'month_view', cssVarsPerTheme: CAL_VARS });
     cal('on', { action: 'linkReady', callback: () => { clearTimeout(this.slow); this.setState({ ready: true, failed: false }); } });
     cal('on', { action: 'linkFailed', callback: () => this.setState({ failed: true }) });
+    // Analytics (only after consent, see sgs-scenes.js sgTrack): a finished booking is a lead; the attendee's details are never sent.
+    cal('on', { action: 'bookingSuccessfulV2', callback: () => { if (window.sgTrack) window.sgTrack('generate_lead', { lead_source: 'cal_booking' }); } });
+    cal('on', { action: 'bookerViewed', callback: () => { if (window.sgTrack) window.sgTrack('booking_view', { lead_source: 'cal_booking' }); } });
     this.onTheme = () => cal('ui', { theme: this.theme() });
     window.addEventListener('sgs-theme', this.onTheme);
     this.slow = setTimeout(() => { if (!this.state.ready) this.setState({ failed: true }); }, 15000);
