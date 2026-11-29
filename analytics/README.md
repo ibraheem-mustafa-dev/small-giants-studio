@@ -9,21 +9,15 @@ The site loads Google Tag Manager container `GTM-TVZZV596` only after a visitor 
 
 No name, email or booking details are ever sent.
 
-## Setting up the container (about 5 minutes, once)
+## The container (set up 2026-11-29, version 4)
 
-`gtm-import-sgs-events.json` adds the variables, triggers and two GA4 event tags for these events. It adds to what the container already has and changes nothing else.
+Container `GTM-TVZZV596` (account admin@ibraheemmustafa.com) and GA4 property "Small Giants Studio" (`properties/566185594`, stream `G-GDT5RXS400`) were set up through the Tag Manager and Analytics Admin APIs by `gtm_setup.py`:
 
-1. In Tag Manager, open the container `GTM-TVZZV596`, then **Admin** > **Import Container**.
-2. Choose `gtm-import-sgs-events.json`, pick the **Default Workspace**, choose **Merge** and **Rename conflicting tags, triggers and variables**, then **Confirm**.
-3. The file already carries the site's GA4 measurement ID, `G-GDT5RXS400` (variable **SGS - GA4 measurement ID**), so there is nothing to fill in.
-4. Check the container's existing Google tag (the one with the same `G-` ID) fires on **Initialization - All Pages** and has no extra consent settings ticked: the site only loads Tag Manager once a visitor has accepted.
-5. Press **Submit**, then **Publish**.
+- Tag Manager: variables `SGS - GA4 measurement ID`, `SGS - DLV lead_source`, `SGS - DLV interests`; triggers `SGS - event generate_lead` and `SGS - event booking_view`; GA4 event tags `SGS - GA4 generate_lead (form or booking)` and `SGS - GA4 booking_view`. The container's existing Google tag (`Google Analytics G-GDT5RXS400`, on Initialization - All Pages) and its click tracking (phone, email, WhatsApp, which also catches the floating `wa.me` button, LinkedIn) and `contact_us` page tag were left as they were.
+- The **CookieYes CMP** tag is **paused**: the site shows its own banner and loads the container only after Accept, so CookieYes would have asked a second time. Unpause it in Tag Manager to undo.
+- GA4: `generate_lead` is a key event; custom dimensions `Lead source` (`lead_source`) and `Interests` (`interests`); Enhanced measurement's Form interactions is off.
 
-Then in Google Analytics:
-
-6. **Admin** > **Events** > **Create event**, name it `generate_lead`, and turn on **Mark as key event** (it then counts as a conversion; reports can take up to 24 hours).
-7. **Admin** > **Custom definitions** > **Create custom dimension**: name `Lead source`, scope **Event**, parameter `lead_source`. This splits form enquiries from bookings.
-8. **Admin** > **Data streams** > the website stream > **Enhanced measurement** > settings: turn **Form interactions** off, so the form is not also counted as a vague `form_submit`.
+To change it again: `python -I gtm_auth.py` (prints a Google sign-in link; approve as admin@ibraheemmustafa.com; the token goes to `~/.claude/secrets/dot-secrets/gtm-ga-token.json`), then `python -I gtm_setup.py inspect` to read the container and property, and `python -I gtm_setup.py apply` to add anything missing (by name) and publish. `gtm-import-sgs-events.json` is the same set of tags as a file for Tag Manager's Admin > Import Container, if the API route is ever unavailable.
 
 ## Checking it works
 
