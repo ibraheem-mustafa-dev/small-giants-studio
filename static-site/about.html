@@ -232,7 +232,7 @@ img{display:block;max-width:100%}
 </div>
 <figure data-reveal="scale" data-part="bfg-film" style="position:relative;margin:0;width:100%;aspect-ratio:16 / 9;border-radius:var(--radius-l);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -44px var(--shadow)">
 <video ref="{{ bfgRef }}" src="/assets/about-giant-film.mp4" poster="{{ bfgPoster }}" preload="none" playsinline="{{ yes }}" muted="{{ yes }}" aria-label="A painted film: an iron giant looms over people hauling stone in the rain, then the storm clears, his armour falls away and he becomes a big friendly giant with children on his shoulders, while everyone around him smiles in a sunny meadow." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
-<button type="button" onClick="{{ bfgPlay }}" data-part="bfg-play" style="display:{{ bfgBtn }};position:absolute;right:16px;bottom:16px;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:0;background:var(--glass);color:var(--text);font:inherit;font-weight:var(--weight-strong);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)" style-hover="background:var(--orange);color:var(--ink)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="display:block"><path d="M4 2.5v11l9-5.5z"></path></svg>{{ bfgLabel }}</button>
+<button type="button" onClick="{{ bfgToggle }}" data-part="bfg-play" style="display:{{ bfgBtn }};position:absolute;right:16px;bottom:16px;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:0;background:var(--glass);color:var(--text);font:inherit;font-weight:var(--weight-strong);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)" style-hover="background:var(--orange);color:var(--ink)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="display:block"><path d="M4 2.5v11l9-5.5z"></path></svg>{{ bfgLabel }}</button>
 </figure>
 </div>
 </section>
@@ -413,7 +413,9 @@ class Component extends DCLogic {
   bfgRef = (el) => {
     if (!el || this.bfgEl) return;
     this.bfgEl = el;
-    el.addEventListener('ended', () => this.setState({ bfgDone: true }));
+    el.addEventListener('ended', () => { this.bfgPlaying = false; this.setState({ bfgDone: true, bfgOn: false }); });
+    el.addEventListener('play', () => this.setState({ bfgOn: true, bfgDone: false }));
+    el.addEventListener('pause', () => { if (!el.ended) this.setState({ bfgOn: false }); });
     if (this.rm || !window.IntersectionObserver) return;
     this.bfgIO = new IntersectionObserver((es) => {
       es.forEach((e) => {
@@ -427,11 +429,18 @@ class Component extends DCLogic {
     const el = this.bfgEl;
     if (!el) return;
     this.bfgPlaying = true;
-    el.currentTime = 0;
+    if (el.ended) el.currentTime = 0;
     const pr = el.play();
-    if (pr && pr.catch) pr.catch(() => { this.bfgPlaying = false; });
-    el.addEventListener('ended', () => { this.bfgPlaying = false; }, { once: true });
-    this.setState({ bfgDone: false, bfgStarted: true });
+    // A refused start (autoplay blocked, a load error) leaves the button showing "Play the film".
+    if (pr && pr.catch) pr.catch(() => { this.bfgPlaying = false; this.setState({ bfgOn: false, bfgBlocked: true }); });
+    this.setState({ bfgStarted: true });
+  };
+  // The one button: pause while playing, otherwise play (from the start once it has ended).
+  bfgToggle = () => {
+    const el = this.bfgEl;
+    if (!el) return;
+    if (!el.paused && !el.ended) { el.pause(); return; }
+    this.bfgPlay();
   };
   setup() {
     const root = this.rootRef.current;
@@ -463,10 +472,10 @@ class Component extends DCLogic {
       threeCols: v('1fr', '1fr', 'repeat(3, minmax(0, 1fr))')
     });
     return {
-      bfgRef: this.bfgRef, bfgPlay: this.bfgPlay,
+      bfgRef: this.bfgRef, bfgToggle: this.bfgToggle,
       bfgPoster: this.rm && !this.state.bfgStarted ? '/assets/about-giant-end.jpg' : '/assets/about-giant-start.jpg',
-      bfgBtn: this.state.bfgDone || (this.rm && !this.state.bfgStarted) ? 'inline-flex' : 'none',
-      bfgLabel: this.state.bfgDone ? 'Play again' : 'Play the film',
+      bfgBtn: this.state.bfgStarted || this.rm || this.state.bfgBlocked ? 'inline-flex' : 'none',
+      bfgLabel: this.state.bfgOn ? 'Pause the film' : this.state.bfgDone ? 'Play again' : 'Play the film',
       yes: true,
       rootRef: this.rootRef,
       beliefs: this.BELIEFS.map((x, i) => ({ num: '0' + (i + 1), title: x[0], text: x[1] })),

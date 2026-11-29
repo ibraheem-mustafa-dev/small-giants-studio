@@ -5,7 +5,8 @@
 // any other answer makes the page fall back to the visitor's own email app, so an enquiry is never lost.
 const FORMSPREE = "https://formspree.io/f/xeeloran";
 const SITE = "https://smallgiantsstudio.co.uk";
-const ALLOWED_ORIGIN = /^https:\/\/((www\.)?smallgiantsstudio\.co\.uk|small-giants-studio-[a-z0-9-]+\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/;
+// The live site, this project's own preview deployments (they end in the team's slug) and local development.
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?smallgiantsstudio\.co\.uk|small-giants-studio-[a-z0-9]+-ibraheem-mustafas-projects\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/;
 
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -16,7 +17,8 @@ module.exports = async (req, res) => {
     return res.status(405).json({ ok: false });
   }
   const origin = req.headers.origin;
-  if (origin && !ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ ok: false });
+  // Browsers always send Origin on a POST, so a request without one is not from the form.
+  if (!origin || !ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ ok: false });
 
   let body = req.body;
   if (typeof body === "string") {

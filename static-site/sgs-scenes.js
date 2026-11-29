@@ -39,10 +39,13 @@
       });
     }
     function lift(px) { root.style.setProperty('--sgs-float-lift', px ? px + 'px' : '0px'); }
+    var returnTo = null;
     function hide() {
       if (!banner) return;
       banner.hidden = true;
       lift(0);
+      if (returnTo && document.contains(returnTo)) returnTo.focus();
+      returnTo = null;
     }
     function show(focus) {
       if (!document.body) return;
@@ -73,7 +76,7 @@
       }
       banner.hidden = false;
       lift(window.innerWidth < 768 ? banner.offsetHeight + 12 : 0);
-      if (focus) { var first = banner.querySelector('button'); if (first) first.focus(); }
+      if (focus) { returnTo = document.activeElement; var first = banner.querySelector('button'); if (first) first.focus(); }
     }
     window.sgConsent = {
       get: function () { var c = read(); return c ? c.analytics : null; },
@@ -113,7 +116,7 @@
      [data-enter] stays hidden from the first paint until Motion.attach hands it to its animation (data-revealed).
      If the motion driver never starts, everything is shown after 4 seconds. */
   (function () {
-    var css = '@media (prefers-reduced-motion: no-preference){html.js:not(.sgs-show-all) [data-reveal]:not([data-revealed]),html.js:not(.sgs-show-all) [data-enter]:not([data-revealed]){opacity:0!important}}';
+    var css = '@media screen and (prefers-reduced-motion: no-preference){html.js:not(.sgs-show-all) [data-reveal]:not([data-revealed]),html.js:not(.sgs-show-all) [data-enter]:not([data-revealed]){opacity:0!important}}';
     var st = document.createElement('style');
     st.setAttribute('data-sgs', 'reveal');
     st.textContent = css;

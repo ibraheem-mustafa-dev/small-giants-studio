@@ -844,10 +844,11 @@ class Component extends DCLogic {
   deckMove = (e) => {
     const d = this.drag;
     if (!d || e.pointerId !== d.id) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { this.deckUp(e); return; }
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.on) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { this.drag = null; return; }
       if (Math.abs(dx) < 8) return;
-      if (Math.abs(dy) > Math.abs(dx)) { this.drag = null; return; }
       d.on = true;
       try { d.el.setPointerCapture(d.id); } catch (err) {}
       d.el.style.cursor = 'grabbing';
