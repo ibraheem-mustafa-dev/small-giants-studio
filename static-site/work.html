@@ -59,6 +59,7 @@
 <p>Live</p>
 <p>An online shop for a made-to-order lactation cookie bakery in Birmingham. Build-your-own boxes, gifts and subscriptions.</p>
 <p>Website · Online shop · Product builder</p>
+<a href="https://mamasmunches.com/">Visit the site</a>
 <a href="/mamas-munches-case-study">Read the case study</a>
 </article>
 </li>
@@ -67,7 +68,7 @@
 <p>In build</p>
 <p>A trade website and account application for a family-run Indian food and drinks wholesaler, trading since 1962.</p>
 <p>Website · Trade applications · Mega menu</p>
-<p>Case study coming once it's live.</p>
+<a href="https://lavender-dinosaur-183533.hostingersite.com/">Visit the site</a>
 </article>
 </li>
 <li><article><img src="/assets/eye-live.jpg" alt="Eye Care Birmingham home page: designer sunglasses on a table by the water, under the heading The same designer shades. A good deal less." loading="lazy">
@@ -75,7 +76,7 @@
 <p>In build</p>
 <p>A designer eyewear shop for an independent optician, with prescription lenses glazed in store.</p>
 <p>Website · Online shop · Lens chooser</p>
-<p>Case study coming once it's live.</p>
+<a href="https://darkcyan-grouse-898606.hostingersite.com/">Visit the site</a>
 </article>
 </li>
 <li><article><img src="/assets/mic-logo.png" alt="Muslims in Construction logo" loading="lazy">
@@ -191,12 +192,12 @@ img{display:block;max-width:100%}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><h2 style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h3 }};line-height:1.1;letter-spacing:var(--tracking-heading);color:var(--text)">{{ w.name }}</h2><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-pill);border:var(--line-w) solid {{ w.pillBorder }};background:{{ w.pillBg }};color:{{ w.pillFg }};font-size:13px;font-weight:var(--weight-strong)">{{ w.status }}</span></div>
 <p style="margin:0;font-size:{{ L.body }};line-height:var(--leading-body);color:var(--text-body)">{{ w.text }}</p>
 <p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted);font-weight:600">{{ w.tags }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0 28px">
+<a href="{{ w.site }}" target="_blank" rel="noopener" data-part="work-site" style="position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);font-weight:var(--weight-strong);text-decoration:none" style-hover="color:var(--hover);gap:14px">Visit the site<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (opens in a new tab)</span><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 14L14 6M7 6h7v7"></path></svg></a>
 <sc-if value="{{ w.hasLink }}" hint-placeholder-val="{{ true }}">
-<a href="{{ w.href }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);font-weight:var(--weight-strong);text-decoration:none" style-hover="color:var(--text);gap:14px">{{ w.linkLabel }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></a>
+<a href="{{ w.href }}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);font-weight:var(--weight-strong);text-decoration:none" style-hover="color:var(--hover);gap:14px">{{ w.linkLabel }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></a>
 </sc-if>
-<sc-if value="{{ w.noLink }}" hint-placeholder-val="{{ false }}">
-<p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted);min-height:44px;display:flex;align-items:center">Case study coming once it's live.</p>
-</sc-if>
+</div>
 </div>
 </article>
 </li>
@@ -306,10 +307,10 @@ class Component extends DCLogic {
   }
 
   PROJECTS = [
-    { name: 'Mama’s Munches', kind: ['websites', 'shops'], status: 'Live', img: '/assets/mamas-home.jpg', alt: 'Mama’s Munches home page: pink hero with polaroid photos of lactation cookies', text: 'An online shop for a made-to-order lactation cookie bakery in Birmingham. Build-your-own boxes, gifts and subscriptions.', tags: 'Website · Online shop · Product builder', href: '/mamas-munches-case-study', linkLabel: 'Read the case study' },
-    { name: 'Indus Foods', kind: ['websites'], status: 'In build', img: '/assets/indus-top.jpg', alt: 'Indus Foods home page: a yellow hero headed Leading Indian Food and Drinks Wholesaler, with a photo of spices and a button to apply for a trade account', text: 'A trade website and account application for a family-run Indian food and drinks wholesaler, trading since 1962.', tags: 'Website · Trade applications · Mega menu' },
-    { name: 'Eye Care Birmingham', kind: ['websites', 'shops'], status: 'In build', img: '/assets/eye-live.jpg', alt: 'Eye Care Birmingham home page: designer sunglasses on a table by the water, under the heading The same designer shades. A good deal less.', text: 'A designer eyewear shop for an independent optician, with prescription lenses glazed in store.', tags: 'Website · Online shop · Lens chooser' },
-    { name: 'Muslims in Construction', kind: ['websites', 'community'], status: 'Live', img: '/assets/mic-logo.png', logo: true, alt: 'Muslims in Construction logo', text: 'A website for a network connecting Muslim professionals in construction across the UK.', tags: 'Website · Community · Events', href: 'https://muslimsinconstruction.co.uk', linkLabel: 'Visit the site' }
+    { name: 'Mama’s Munches', site: 'https://mamasmunches.com/', kind: ['websites', 'shops'], status: 'Live', img: '/assets/mamas-home.jpg', alt: 'Mama’s Munches home page: pink hero with polaroid photos of lactation cookies', text: 'An online shop for a made-to-order lactation cookie bakery in Birmingham. Build-your-own boxes, gifts and subscriptions.', tags: 'Website · Online shop · Product builder', href: '/mamas-munches-case-study', linkLabel: 'Read the case study' },
+    { name: 'Indus Foods', site: 'https://lavender-dinosaur-183533.hostingersite.com/', kind: ['websites'], status: 'In build', img: '/assets/indus-top.jpg', alt: 'Indus Foods home page: a yellow hero headed Leading Indian Food and Drinks Wholesaler, with a photo of spices and a button to apply for a trade account', text: 'A trade website and account application for a family-run Indian food and drinks wholesaler, trading since 1962.', tags: 'Website · Trade applications · Mega menu' },
+    { name: 'Eye Care Birmingham', site: 'https://darkcyan-grouse-898606.hostingersite.com/', kind: ['websites', 'shops'], status: 'In build', img: '/assets/eye-live.jpg', alt: 'Eye Care Birmingham home page: designer sunglasses on a table by the water, under the heading The same designer shades. A good deal less.', text: 'A designer eyewear shop for an independent optician, with prescription lenses glazed in store.', tags: 'Website · Online shop · Lens chooser' },
+    { name: 'Muslims in Construction', site: 'https://muslimsinconstruction.co.uk', kind: ['websites', 'community'], status: 'Live', img: '/assets/mic-logo.png', logo: true, alt: 'Muslims in Construction logo', text: 'A website for a network connecting Muslim professionals in construction across the UK.', tags: 'Website · Community · Events', href: null, linkLabel: null }
   ];
 
   setup() {
