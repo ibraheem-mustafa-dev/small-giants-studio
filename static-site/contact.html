@@ -51,7 +51,7 @@
 <p><a href="/contact">Book a free call </a></p>
 </header>
 <main><section><p>Contact</p>
-<h1>Let's have a chat <em>about your business.</em></h1>
+<h1>Let's have a chat about <em>where you want to grow.</em></h1>
 <p>No hard sell. Just an honest conversation about what's holding you back and whether I can help.</p>
 <ul><li><a href="mailto:hello@smallgiantsstudio.co.uk">hello@smallgiantsstudio.co.uk</a></li>
 <li><a href="tel:+447424449555">07424 449555</a></li>
@@ -75,15 +75,15 @@
 </section>
 </main>
 <footer>
-<p>Helping human-led businesses compete with the giants. Based in Birmingham, working across the UK.</p>
+<p>Helping human-led businesses and ambitious professionals compete with the giants. Based in Birmingham, working across the UK.</p>
 <nav><p>Services</p>
-<ul><li><a href="/services#websites">Website design and development</a></li>
+<ul><li><a href="/services#digital-transformation">Digital transformation</a></li>
+<li><a href="/services#websites">Website design and development</a></li>
 <li><a href="/services#ai-automation">AI and automation</a></li>
-<li><a href="/services#ai-training">AI training and mentoring</a></li>
 <li><a href="/services#crm-operations">CRM and operations</a></li>
 <li><a href="/services#seo-geo">SEO, GEO and digital marketing</a></li>
-<li><a href="/services#marketing-strategy">Marketing strategy</a></li>
-<li><a href="/services#digital-transformation">Digital transformation</a></li>
+<li><a href="/services#ai-training">AI training and mentoring</a></li>
+<li><a href="/services#business-strategy">Business development and strategy</a></li>
 </ul>
 </nav>
 <nav><p>Company</p>
@@ -132,7 +132,7 @@ img{display:block;max-width:100%}
 <div style="position:relative;max-width:var(--max-w);margin:0 auto;padding:{{ L.secPad }};padding-top:{{ L.headPad }};display:grid;grid-template-columns:{{ L.heroCols }};gap:{{ L.gapL }};align-items:start">
 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:{{ L.heroTextPad }};max-width:{{ L.textMax }}">
 <p data-enter="" style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Contact</p>
-<h1 data-enter="" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h1 }};line-height:var(--leading-display);letter-spacing:var(--tracking-display);color:var(--text);font-size:{{ L.h1c }}">Let's have a chat <em style="font-style:normal;color:var(--accent-em)">about your business.</em></h1>
+<h1 data-enter="" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h1 }};line-height:var(--leading-display);letter-spacing:var(--tracking-display);color:var(--text);font-size:{{ L.h1c }}">Let's have a chat about <em style="font-style:normal;color:var(--accent-em)">where you want to grow.</em></h1>
 <p data-enter="" style="margin:0;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty;max-width:520px">No hard sell. Just an honest conversation about what's holding you back and whether I can help.</p>
 <ul data-enter="" style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
 <li><a href="mailto:hello@smallgiantsstudio.co.uk" style="display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-size:{{ L.h4 }};color:var(--text);text-decoration:none" style-hover="color:var(--hover)">hello@smallgiantsstudio.co.uk</a></li>
@@ -296,7 +296,7 @@ class Component extends DCLogic {
       }
     };
   }
-  TOPICS = ['Digital transformation', 'Marketing strategy', 'Website design', 'CRM and operations', 'AI and automation', 'SEO, GEO and digital marketing', 'AI training and mentoring', 'Not sure yet, let’s chat'];
+  TOPICS = ['Digital transformation', 'Business development and strategy', 'Website design', 'CRM and operations', 'AI and automation', 'SEO, GEO and digital marketing', 'AI training and mentoring', 'Not sure yet, let’s chat'];
   setup() {
     const root = this.rootRef.current;
     if (!root || this.rm) return;

@@ -15,7 +15,7 @@ No name, email or booking details are ever sent.
 
 1. In Tag Manager, open the container `GTM-TVZZV596`, then **Admin** > **Import Container**.
 2. Choose `gtm-import-sgs-events.json`, pick the **Default Workspace**, choose **Merge** and **Rename conflicting tags, triggers and variables**, then **Confirm**.
-3. Go to **Variables**, open **SGS - GA4 measurement ID** and replace `G-XXXXXXXXXX` with the site's GA4 measurement ID (in Google Analytics: **Admin** > **Data streams** > the website stream > **Measurement ID**). Save.
+3. The file already carries the site's GA4 measurement ID, `G-GDT5RXS400` (variable **SGS - GA4 measurement ID**), so there is nothing to fill in.
 4. Check the container's existing Google tag (the one with the same `G-` ID) fires on **Initialization - All Pages** and has no extra consent settings ticked: the site only loads Tag Manager once a visitor has accepted.
 5. Press **Submit**, then **Publish**.
 

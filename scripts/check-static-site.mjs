@@ -190,6 +190,18 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   await ctx.close();
 }
 
+// The About film plays when it is reached, and nothing on /about pins the scroll.
+{
+  const { ctx, page } = await open("/about", { width: 1440, theme: "dark" });
+  const pins = await page.evaluate(() => document.querySelectorAll("#dc-root [data-pin]").length);
+  const vid = page.locator('[data-part="bfg-film"] video');
+  await vid.scrollIntoViewIfNeeded();
+  let t = 0;
+  for (let i = 0; i < 20 && t === 0; i++) { await page.waitForTimeout(300); t = await vid.evaluate((v) => v.currentTime).catch(() => 0); }
+  record(pins === 0 && t > 0, "the About film plays when reached, with no pinned scroll", `pinned sections ${pins}, played to ${t.toFixed(2)}s`);
+  await ctx.close();
+}
+
 // /mic: Copy button, PDF, contact card, MIC draft link.
 {
   const { ctx, page } = await open("/mic", { width: 375, theme: "dark" });
