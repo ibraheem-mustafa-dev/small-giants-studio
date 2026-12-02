@@ -1,4 +1,5 @@
 /* The MIC Gala cheat sheet page. Colours, type and spacing all come from the site tokens, so both themes work. */
+@property --mic-paint{syntax:'<angle>';inherits:false;initial-value:0deg}
 .mic-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .mic-wrap{position:relative;max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter-m)}
 .mic p,.mic ul,.mic ol,.mic h2,.mic h3,.mic h4,.mic figure{margin:0}
@@ -25,7 +26,10 @@
 .mic h2.mic-jump-h{font-size:var(--h4-m);line-height:1.2;color:var(--ink)}
 .mic-jump ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;padding:0}
 .mic .mic-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--teal-deep);background:var(--teal-deep);color:var(--cream);font-size:var(--small);font-weight:var(--weight-strong);text-decoration:none;transition:background-color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
-.mic .mic-jump a:hover{background:var(--ink);border-color:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.mic .mic-jump a{position:relative}
+.mic .mic-jump a::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(var(--cream) var(--mic-paint),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;transition:--mic-paint .7s ease-in-out;pointer-events:none}
+.mic .mic-jump a:hover{transform:translateY(-2px)}
+.mic .mic-jump a:hover::after{--mic-paint:360deg}
 .mic .mic-jump a:focus-visible{outline-color:var(--ink)}
 
 /* the Small Giants Studio link card */
@@ -97,9 +101,7 @@
 .mic details.mic-mini>ol{padding-left:42px}
 .mic-content ul.mic-tools{list-style:none;padding:0}
 .mic-content ul.mic-tools li{padding:14px 16px;border-radius:var(--radius-s);border:1px solid var(--line);max-width:none}
-.mic-label{display:inline-block;margin-left:4px;padding:2px 10px;border-radius:var(--radius-pill);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text-muted);white-space:normal}
-.mic-label-official{border-color:var(--teal-mid);color:var(--text)}
-.mic-label-customer,.mic-label-indep{border-color:var(--orange);color:var(--text)}
+.mic-label{display:inline-block;margin-left:4px;padding:2px 10px;border-radius:var(--radius-pill);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text);white-space:normal}
 
 /* booking */
 .mic-content>section.mic-book{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;padding:28px 20px;border-radius:var(--radius-l);background:var(--bg-alt);border:1px solid var(--line)}
@@ -122,8 +124,8 @@
 .mic-details-list details+details{margin-top:0}
 
 /* for you, for your firm, everything I do */
-.mic-gala h4 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
-.mic .mic-gala h4 a:hover{color:var(--hover)}
+.mic-gala li>a.mic-card-cta{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px}
+.mic-gala li>p:last-of-type{margin-bottom:6px}
 .mic-content ul.mic-services{list-style:none;padding:0;flex-direction:row;flex-wrap:wrap;gap:10px}
 .mic-content ul.mic-services li{max-width:none}
 .mic .mic-services a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:var(--small);text-decoration:none;transition:border-color var(--dur-fast) ease,background-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
@@ -186,5 +188,5 @@
   .mic-rcount{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .mic a,.mic button,.mic summary::after,.mic-portfolio-card,.mic-linkcard-shot img{transition:none}
+  .mic a,.mic button,.mic a::after,.mic summary::after,.mic-portfolio-card,.mic-linkcard-shot img{transition:none}
 }
