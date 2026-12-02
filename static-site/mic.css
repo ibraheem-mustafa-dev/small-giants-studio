@@ -23,10 +23,9 @@
 .mic-jump{background:var(--orange);color:var(--ink)}
 .mic-jump .mic-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:24px;padding-bottom:26px;text-align:center}
 .mic h2.mic-jump-h{font-size:var(--h4-m);line-height:1.2;color:var(--ink)}
-.mic-jump-sub{font-size:var(--small);color:var(--ink)}
 .mic-jump ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;padding:0}
-.mic .mic-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--ink);background:var(--ink);color:var(--cream);font-size:var(--small);font-weight:var(--weight-strong);text-decoration:none;transition:background-color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
-.mic .mic-jump a:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:var(--cream);transform:translateY(-2px)}
+.mic .mic-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--teal-deep);background:var(--teal-deep);color:var(--cream);font-size:var(--small);font-weight:var(--weight-strong);text-decoration:none;transition:background-color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
+.mic .mic-jump a:hover{background:var(--ink);border-color:var(--ink);color:var(--cream);transform:translateY(-2px)}
 .mic .mic-jump a:focus-visible{outline-color:var(--ink)}
 
 /* the Small Giants Studio link card */
@@ -90,6 +89,7 @@
 .mic summary:hover{color:var(--hover)}
 .mic summary::after{content:'+';flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:var(--line-w) solid var(--line);color:var(--accent);font-family:var(--font-body);font-size:22px;font-weight:400;line-height:1;transition:transform var(--dur) var(--ease-out)}
 .mic details[open]>summary::after{transform:rotate(45deg)}
+.mic details.is-closing>summary::after{transform:none}
 .mic-rname{flex:1;min-width:0}
 .mic-rcount{flex:none;font-family:var(--font-body);font-size:var(--small);font-weight:600;color:var(--text-muted)}
 .mic-role-body{padding:4px 20px 24px}
@@ -121,6 +121,15 @@
 .mic-details-list{display:flex;flex-direction:column;gap:12px;max-width:880px}
 .mic-details-list details+details{margin-top:0}
 
+/* for you, for your firm, everything I do */
+.mic-gala h4 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.mic .mic-gala h4 a:hover{color:var(--hover)}
+.mic-content ul.mic-services{list-style:none;padding:0;flex-direction:row;flex-wrap:wrap;gap:10px}
+.mic-content ul.mic-services li{max-width:none}
+.mic .mic-services a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:var(--small);text-decoration:none;transition:border-color var(--dur-fast) ease,background-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
+.mic .mic-services a:hover{border-color:var(--orange);background:var(--surface-2);color:var(--text);transform:translateY(-2px)}
+.mic-content ul.mic-about-links{flex-direction:row;flex-wrap:wrap;padding:0;margin-top:8px}
+
 /* work and about */
 .mic-content ul.mic-portfolio-grid{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:20px}
 .mic-content li.mic-portfolio-card{display:flex;flex-direction:column;gap:12px;padding:0 0 24px;border-radius:var(--radius-l);overflow:hidden;background:var(--surface);border:1px solid var(--line);max-width:none;transition:transform var(--dur) var(--ease-spring),border-color var(--dur-fast) ease}
@@ -129,6 +138,7 @@
 .mic-shot a{display:block;height:100%}
 .mic-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .mic-portfolio-card>h3,.mic-portfolio-card>p,.mic-portfolio-card>a{margin:0 24px}
+.mic-portfolio-card>a+a{margin-top:-4px}
 .mic-about-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
 .mic-about-grid figure{display:flex;flex-direction:column;gap:12px;max-width:240px}
 .mic-about-grid figure img{width:200px;height:200px;border-radius:50%;object-fit:cover;background:var(--teal);box-shadow:10px 10px 0 -7px var(--bg),10px 10px 0 -4px var(--orange)}
@@ -166,6 +176,7 @@
   .mic-linkcard-shot{aspect-ratio:auto;min-height:240px}
   .mic-linkcard-text{justify-content:center;padding:32px}
   .mic-content ul.mic-gala{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mic-content ul.mic-gala.mic-gala-two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mic .mic-now{font-size:var(--h2-t)}
   .mic-content>section.mic-book{grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:56px;padding:56px}
   .mic-book>.mic-bookslot{grid-column:2;grid-row:1 / span 3}
