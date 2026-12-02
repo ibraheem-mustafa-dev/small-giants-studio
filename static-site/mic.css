@@ -19,22 +19,24 @@
 .mic a.mic-btn-ghost{background:transparent;color:var(--text);border:var(--line-w) solid var(--text)}
 .mic a.mic-btn-ghost:hover{background:var(--text);color:var(--bg)}
 
-/* jump links */
-.mic-jump{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
-.mic-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
-.mic .mic-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:var(--small);font-weight:600;text-decoration:none;transition:border-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
-.mic .mic-jump a:hover{border-color:var(--orange);transform:translateY(-2px)}
+/* jump links: an amber strip in both themes, so ink and cream are fixed here */
+.mic-jump{background:var(--orange);color:var(--ink)}
+.mic-jump .mic-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:24px;padding-bottom:26px;text-align:center}
+.mic h2.mic-jump-h{font-size:var(--h4-m);line-height:1.2;color:var(--ink)}
+.mic-jump-sub{font-size:var(--small);color:var(--ink)}
+.mic-jump ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;padding:0}
+.mic .mic-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--ink);background:var(--ink);color:var(--cream);font-size:var(--small);font-weight:var(--weight-strong);text-decoration:none;transition:background-color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur) var(--ease-spring)}
+.mic .mic-jump a:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:var(--cream);transform:translateY(-2px)}
+.mic .mic-jump a:focus-visible{outline-color:var(--ink)}
 
-/* the two link cards */
-.mic-band{padding:40px 0 0}
-.mic-linkcards{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:20px}
+/* the Small Giants Studio link card */
+.mic-content ul.mic-linkcards{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:20px}
+.mic-content ul.mic-linkcards>li{max-width:none}
 .mic a.mic-linkcard{display:grid;grid-template-columns:1fr;height:100%;border-radius:var(--radius-l);overflow:hidden;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:var(--weight-body);text-decoration:none;box-shadow:0 30px 60px -44px var(--shadow);transition:transform var(--dur) var(--ease-spring),border-color var(--dur-fast) ease,background-color var(--dur-fast) ease}
 .mic a.mic-linkcard:hover{transform:translateY(-6px);border-color:var(--orange);background:var(--surface-2);color:var(--text)}
 .mic-linkcard-shot{display:block;aspect-ratio:16 / 9;overflow:hidden;background:var(--teal-deep)}
 .mic-linkcard-shot img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}
 .mic a.mic-linkcard:hover .mic-linkcard-shot img{transform:scale(1.05)}
-.mic-linkcard-logo{display:flex;align-items:center;justify-content:center;background:#FFFFFF}
-.mic-linkcard-logo img{width:52%;height:auto;object-fit:contain}
 .mic-linkcard-text{display:flex;flex-direction:column;gap:10px;padding:24px}
 .mic-kicker{font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)}
 .mic-linkcard-title{font-family:var(--font-display);font-weight:var(--weight-display);font-size:var(--h3-m);line-height:1.1;letter-spacing:var(--tracking-heading);color:var(--text);text-wrap:balance}
@@ -85,7 +87,7 @@
 .mic details+details{margin-top:-8px}
 .mic summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px;cursor:pointer;list-style:none;font-family:var(--font-display);font-weight:var(--weight-display);font-size:var(--h4-m);line-height:1.2;color:var(--text);transition:color var(--dur-fast) ease}
 .mic summary::-webkit-details-marker{display:none}
-.mic summary:hover{color:var(--accent)}
+.mic summary:hover{color:var(--hover)}
 .mic summary::after{content:'+';flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:var(--line-w) solid var(--line);color:var(--accent);font-family:var(--font-body);font-size:22px;font-weight:400;line-height:1;transition:transform var(--dur) var(--ease-out)}
 .mic details[open]>summary::after{transform:rotate(45deg)}
 .mic-rname{flex:1;min-width:0}
@@ -139,11 +141,10 @@
   .mic-wrap{padding:0 var(--gutter-t)}
   .mic h2{font-size:var(--h2-t)}
   .mic-lead-in{font-size:var(--lead-t)}
-  .mic-linkcards{grid-template-columns:1fr 1fr}
   .mic-linkcard-title{font-size:var(--h3-t)}
   #prompts,.mic-skills,.mic-role-body{grid-template-columns:1fr 1fr}
   .mic-content ul.mic-gala{grid-template-columns:1fr 1fr}
-  .mic-content ul.mic-portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mic-content ul.mic-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mic-about-grid{grid-template-columns:240px minmax(0,1fr)}
   .mic-content>section.mic-book{padding:40px}
   .mic-content{gap:96px;padding-top:96px;padding-bottom:var(--section-t)}
@@ -160,6 +161,7 @@
   .mic-hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;padding-bottom:56px}
   .mic-hero-giant{display:block;height:420px;align-self:end}
   .mic-linkcard-title,.mic-content p.mic-bfg{font-size:var(--h3-d)}
+  .mic h2.mic-jump-h{font-size:var(--h4-d)}
   .mic a.mic-linkcard{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
   .mic-linkcard-shot{aspect-ratio:auto;min-height:240px}
   .mic-linkcard-text{justify-content:center;padding:32px}
