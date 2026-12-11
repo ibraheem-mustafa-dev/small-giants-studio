@@ -6,7 +6,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/hello", "destination": "/mic", "statusCode": 302 },
+    { "source": "/hello", "destination": "/services", "statusCode": 302 },
     { "source": "/mic/index.html", "destination": "/mic", "permanent": true },
     { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
     { "source": "/terms", "destination": "/terms-of-service", "permanent": true },

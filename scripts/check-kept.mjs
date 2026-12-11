@@ -3,7 +3,7 @@
 //   node scripts/check-kept.mjs <base url>              e.g. http://localhost:3000 or a Vercel preview URL
 //   node scripts/check-kept.mjs --write-manifest        records the files under static-site/mic
 // Checks, each PASS or FAIL, exit 1 on any FAIL:
-// - /hello answers 302 to /mic (a temporary forward, so it can be repointed per event);
+// - /hello answers 302 to a page of this site that opens (a temporary forward, repointed per event: /services since 2026-12-11);
 // - /mic answers 200, and every file the manifest lists under /mic (the PDF and the contact card the gala leaflet
 //   links) is served byte-identical to scripts/kept-manifest.json;
 // - every address in the manifest's knownUrls answers 200, or a 301/308 that ends on a 200;
@@ -59,7 +59,9 @@ async function resolves(p) {
 
 const hello = await get("/hello");
 const helloTo = hello.headers.get("location") || "";
-record(hello.status === 302 && /\/mic\/?$/.test(new URL(helloTo || "/", base).pathname), "/hello forwards 302 to /mic", `${hello.status} ${helloTo}`);
+const helloUrl = new URL(helloTo || "/", base);
+const helloLands = hello.status === 302 && helloUrl.origin === new URL(base).origin && (await get(helloUrl.pathname)).status === 200;
+record(helloLands, "/hello forwards 302 to a page of this site that opens", `${hello.status} ${helloTo}`);
 
 const mic = await get("/mic");
 const micTitle = ((await mic.text()).match(/<title>([^<]*)/) || [])[1] || "";

@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   // Printed QR codes: /hello (banner and cards, repointed per event) and /mic (MIC gala leaflet).
   // A temporary 302 so /hello can point somewhere else after the event.
   async redirects() {
-    return [{ source: "/hello", destination: "/mic", statusCode: 302 }];
+    return [{ source: "/hello", destination: "/services", statusCode: 302 }];
   },
   async rewrites() {
     return [{ source: "/mic", destination: "/mic/index.html" }];
