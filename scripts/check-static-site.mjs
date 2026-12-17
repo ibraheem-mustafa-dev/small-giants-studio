@@ -101,7 +101,8 @@ for (const width of [375, 1440]) {
   const { ctx, page } = await open("/", { width: 375, theme: "dark" });
   const toggle = page.locator('button[aria-label*="theme" i], button[aria-label*="light" i], button[aria-label*="dark" i]').first();
   const menu = page.locator('button[aria-expanded][aria-label*="menu" i], button[aria-controls][aria-expanded]').first();
-  if (await menu.count()) {
+  // The header is built after load, so wait for its menu button rather than counting at once.
+  if (await menu.waitFor({ timeout: 15000 }).then(() => true).catch(() => false)) {
     await menu.click();
     await page.waitForTimeout(800);
     record((await menu.getAttribute("aria-expanded")) === "true", "phone menu opens");
