@@ -52,11 +52,12 @@
       if (!banner) {
         var st = document.createElement('style');
         st.setAttribute('data-sgs', 'cookies');
-        st.textContent = '.sgs-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:55;box-sizing:border-box;max-width:460px;padding:20px;border-radius:20px;background:var(--surface,#0B3A3C);color:var(--text-body,#D5EAE5);border:1px solid var(--line,rgba(184,235,218,.18));box-shadow:0 24px 60px -20px rgba(0,0,0,.55);font-family:var(--font-body,system-ui,sans-serif);font-size:15px;line-height:1.5}' +
-          '.sgs-cookie[hidden]{display:none}.sgs-cookie p{margin:0 0 14px}.sgs-cookie strong{display:block;margin-bottom:4px;color:var(--text,#F4FBF8);font-family:var(--font-display,Georgia,serif);font-size:19px}' +
-          '.sgs-cookie a{color:var(--link,#B8EBDA);font-weight:700}.sgs-cookie a:hover{color:var(--hover,#F59E0B)}.sgs-cookie__b{display:flex;gap:10px}' +
-          '.sgs-cookie button{flex:1;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--orange,#F59E0B);background:transparent;color:var(--text,#F4FBF8);font:inherit;font-weight:700;cursor:pointer}' +
-          '.sgs-cookie button:hover{background:var(--orange,#F59E0B);color:var(--ink,#062A2C)}.sgs-cookie button:focus-visible{outline:3px solid var(--text,#F4FBF8);outline-offset:2px}' +
+        st.textContent = '.sgs-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:55;box-sizing:border-box;max-width:460px;padding:20px;border-radius:var(--radius-m,20px);background:var(--surface,#0B3A3C);color:var(--text-body,#D5EAE5);border:1px solid var(--line,rgba(184,235,218,.18));box-shadow:0 24px 60px -20px rgba(0,0,0,.55);font-family:var(--font-body,system-ui,sans-serif);font-size:var(--body-m,16px);line-height:var(--leading-body,1.55)}' +
+          '.sgs-cookie[hidden]{display:none}.sgs-cookie p{margin:0 0 14px}.sgs-cookie strong{display:block;margin-bottom:8px;color:var(--text,#F4FBF8);font-family:var(--font-display,Georgia,serif);font-size:var(--h4-d,24px);font-weight:var(--weight-display,600);line-height:var(--leading-heading,1.04);letter-spacing:var(--tracking-heading,-.025em)}' +
+          '.sgs-cookie a{color:var(--link,#B8EBDA);font-weight:700;white-space:nowrap}.sgs-cookie a:hover{color:var(--hover,#F59E0B)}.sgs-cookie__b{display:flex;gap:10px}' +
+          '.sgs-cookie button{flex:1;height:var(--button-h-sm,44px);padding:0 20px;box-sizing:border-box;border-radius:var(--radius-pill,999px);border:var(--line-w,1.5px) solid var(--text,#F4FBF8);background:transparent;color:var(--text,#F4FBF8);font-family:inherit;font-size:15px;font-weight:var(--weight-strong,700);line-height:1;cursor:pointer;transition:transform var(--dur,.45s) var(--ease-spring,ease),background-color var(--dur-fast,.2s) ease,color var(--dur-fast,.2s) ease}' +
+          '.sgs-cookie button:hover{background:var(--text,#F4FBF8);color:var(--bg,#062A2C);transform:scale(1.03)}.sgs-cookie button:active{transform:scale(.97)}.sgs-cookie button:focus-visible{outline:var(--focus-width,3px) solid var(--focus-color,#F59E0B);outline-offset:var(--focus-offset,3px)}' +
+          '@media (prefers-reduced-motion:reduce){.sgs-cookie button{transition:none}.sgs-cookie button:hover,.sgs-cookie button:active{transform:none}}' +
           '@media (min-width:768px){.sgs-cookie{left:28px;right:auto;bottom:28px}}@media print{.sgs-cookie{display:none}}';
         document.head.appendChild(st);
         banner = document.createElement('div');
@@ -64,7 +65,7 @@
         banner.setAttribute('role', 'region');
         banner.setAttribute('aria-label', 'Cookie choice');
         banner.setAttribute('data-part', 'cookie-banner');
-        banner.innerHTML = '<p><strong>Cookies</strong>Can I use Google Analytics cookies to see which pages are useful? They stay off unless you say yes. <a href="/privacy-policy#cookies">Privacy policy</a></p>' +
+        banner.innerHTML = '<p><strong>Can I use cookies?</strong>Google Analytics cookies show me which pages are useful. They stay off unless you say yes. <a href="/privacy-policy#cookies">Privacy policy</a></p>' +
           '<div class="sgs-cookie__b"><button type="button" data-consent="denied">Reject</button><button type="button" data-consent="granted">Accept</button></div>';
         banner.addEventListener('click', function (e) {
           var b = e.target.closest && e.target.closest('button[data-consent]');

@@ -19,7 +19,7 @@ body{margin:0}
 </helmet>
 <header data-part="site-header" style="position:relative;font-family:var(--font-body);color:var(--text)">
 <div aria-hidden="true" style="position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background-color var(--dur) ease"></div>
-<div style="position:relative;max-width:var(--max-w);margin:0 auto;height:{{ L.h }};padding:0 {{ L.gutter }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px">
+<div style="position:relative;max-width:var(--max-w);margin:0 auto;height:{{ L.h }};padding:0 {{ L.gutter }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:{{ L.gap }}">
 <a href="/" aria-label="Small Giants Studio, home" data-part="header-logo" style="display:flex;align-items:center;flex:none;border-radius:var(--radius-s)"><dc-import name="Logo" height="{{ L.logoH }}" hint-size="170px,48px"></dc-import></a>
 <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
 <nav aria-label="Main" data-part="header-nav">
@@ -139,6 +139,7 @@ class Component extends DCLogic {
       col: col,
       L: {
         h: phone ? 'var(--header-h-m)' : 'var(--header-h-d)',
+        gap: phone ? '8px' : '20px',
         gutter: phone ? 'var(--gutter-m)' : desktop ? 'var(--gutter-d)' : 'var(--gutter-t)',
         logoH: phone ? '38px' : '48px'
       }

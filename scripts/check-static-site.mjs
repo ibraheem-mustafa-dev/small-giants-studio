@@ -56,6 +56,13 @@ for (const url of [...PAGES, "/anything-else"]) {
   record(!bad.length, `${url} as served: no template codes, structured data reads`, bad.join("; "));
 }
 
+// The site asks about cookies itself, so the Tag Manager container must not carry CookieYes, which would ask again after Accept.
+try {
+  const id = (fs.readFileSync(new URL("../static-site/site-config.js", import.meta.url), "utf8").match(/GTM-[A-Z0-9]+/) || [])[0];
+  const gtm = await (await fetch(`https://www.googletagmanager.com/gtm.js?id=${id}`)).text();
+  record(gtm.length > 10000 && !gtm.includes("cdn-cookieyes"), "one cookie banner: CookieYes is paused in Tag Manager", id);
+} catch (e) { record(false, "one cookie banner: CookieYes is paused in Tag Manager", e.message); }
+
 // The browser checks are independent of each other, each in its own context, so they queue here and run six at a time.
 const tasks = [];
 const task = (fn) => tasks.push(fn);
@@ -257,6 +264,15 @@ for (const url of PAGES) task(async () => {
   });
   record(held > 0 && seen.waiting > 0 && seen.px <= 1 && !seen.bare, `${url} fits a phone while its parts load`, seen.bare ? "drew without its styles" : `overflows by ${seen.px}px, ${seen.waiting} parts waiting`);
   release();
+  await ctx.close();
+});
+
+// The narrowest phones (320px): the shared header fits, so no page slides sideways.
+for (const url of ["/", "/contact", "/mic"]) task(async () => {
+  const { ctx, page } = await open(url, { width: 320, theme: "dark" });
+  await page.waitForSelector("#dc-root [data-part=menu-button]", { timeout: 30000 });
+  const px = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  record(px <= 0, `${url} fits a 320px phone`, `overflows by ${px}px`);
   await ctx.close();
 });
 
