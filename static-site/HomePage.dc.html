@@ -441,12 +441,12 @@ img{display:block;max-width:100%}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":14008}}'>
 class Component extends DCLogic {
   // ---- shared by every page: window size and the motion driver ----
-  state = { w: window.innerWidth, vh: window.innerHeight, step: 0 };
+  state = { w: window.SGSWidth(), vh: window.innerHeight, step: 0 };
   rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rootRef = React.createRef();
   componentDidMount() {
     this.onResize = () => {
-      this.setState({ w: window.innerWidth, vh: window.innerHeight }, () => {
+      this.setState({ w: window.SGSWidth(), vh: window.innerHeight }, () => {
         if (this.motion) this.motion.refresh();
         if (this.frameScenes) this.frameScenes();
       });
@@ -461,7 +461,7 @@ class Component extends DCLogic {
       if (window.SGSMotion && this.rootRef.current) {
         this.motion = window.SGSMotion.attach(this.rootRef.current, { onPin: (name, p) => { if (this.onPin) this.onPin(name, p); } });
       }
-      if (this.state.w !== window.innerWidth || this.state.vh !== window.innerHeight) this.onResize();
+      if (this.state.w !== window.SGSWidth() || this.state.vh !== window.innerHeight) this.onResize();
       else this.forceUpdate();
       // A link to a section (services#websites) arrives before the page has drawn, so make the jump once it has.
       if (location.hash.length > 1) {

@@ -10,6 +10,7 @@
 // button, the PDF, the contact card and the MIC draft link, and the cookie banner: nothing reaches Google before
 // Accept, Reject is remembered, Cookie settings reopens it, Accept loads GTM and a form send pushes generate_lead. Prints PASS or FAIL per check; exit 1 on any FAIL.
 import { chromium } from "playwright";
+import { instantHovers } from "./instant-hovers.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -109,6 +110,58 @@ for (const width of [375, 1440]) {
     await ctx.close();
   });
 }
+
+// The calendar is laid out at the full width of its box, not only tall enough (a squashed one passed the check above).
+for (const width of [375, 390, 1440]) task(async () => {
+  const { ctx, page } = await open("/contact", { width, theme: "dark" });
+  await page.locator("#book").first().scrollIntoViewIfNeeded();
+  await page.frameLocator("#book [data-part=cal-inline] iframe").first().locator('[data-testid="day"]').first().waitFor({ timeout: 30000 }).catch(() => {});
+  const box = await page.evaluate(() => Math.round(document.querySelector("#book [data-part=cal-inline]").getBoundingClientRect().width));
+  const frame = page.frames().find((f) => /cal\.com/.test(f.url()));
+  const inside = frame ? await frame.evaluate(() => innerWidth).catch(() => 0) : 0;
+  const fix = await page.evaluate(() => document.documentElement.classList.contains("sgs-frames-broken"));
+  record(Math.abs(box - inside) <= 2 && !fix, `the calendar fills its box at ${width}, with no preview stand-in`, `box ${box}px, laid out at ${inside}px`);
+  await ctx.close();
+});
+
+// Chrome's own phone preview (Inspect) breaks embedded pages: the calendar is either whole or replaced by its button, never
+// squashed, and it comes back when the preview closes. It needs the installed Chrome: the test browser lacks the fault.
+task(async () => {
+  let chrome;
+  try { chrome = await chromium.launch({ channel: "chrome", args: ["--site-per-process", "--force-device-scale-factor=1.5", "--window-size=1500,950"] }); }
+  catch (e) { record(false, "the calendar in Chrome's phone preview", "Google Chrome is not installed here"); return; }
+  const page = await (await chrome.newContext({ viewport: null })).newPage();
+  const cdp = await page.context().newCDPSession(page);
+  await page.goto(base + "/contact", { waitUntil: "commit" });
+  await page.frameLocator("#book [data-part=cal-inline] iframe").first().locator('[data-testid="day"]').first().waitFor({ timeout: 45000 }).catch(() => {});
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
+  await page.waitForTimeout(2500);
+  const look = () => page.evaluate(() => ({ box: Math.round(document.querySelector("#book [data-part=cal-inline]").getBoundingClientRect().width), button: document.querySelector("#book [data-part=frame-alt]").getBoundingClientRect().height > 60 }));
+  const inside = async () => { const f = page.frames().find((x) => /cal\.com/.test(x.url())); return f ? f.evaluate(() => innerWidth).catch(() => 0) : 0; };
+  const seen = await look(), laid = await inside();
+  record(seen.button ? seen.box === 0 : seen.box > 0 && Math.abs(seen.box - laid) <= 2, "Chrome's phone preview shows a whole calendar or its button", seen.button ? "button" : `box ${seen.box}px, laid out at ${laid}px`);
+  await cdp.send("Emulation.clearDeviceMetricsOverride"); await page.waitForTimeout(1500);
+  const back = await look(), backLaid = await inside();
+  record(!back.button && back.box > 0 && Math.abs(back.box - backLaid) <= 2, "the calendar comes back when the preview closes", `box ${back.box}px, laid out at ${backLaid}px`);
+  // Going from a wide window to a phone must drop the desktop header; three goes, because the fault it guards was a race.
+  const widths = [];
+  for (let i = 0; i < 3; i++) {
+    await cdp.send("Emulation.clearDeviceMetricsOverride"); await page.waitForTimeout(700);
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true }); await page.waitForTimeout(1200);
+    widths.push(await page.evaluate(() => innerWidth));
+  }
+  record(widths.every((w) => w === 390), "a wide window turned phone gets the phone layout", `page widths ${widths.join(", ")}`);
+  await chrome.close();
+});
+
+// Every hover eases: no link, button, fold-out or card switches instantly.
+for (const url of [...PAGES, "/anything-else"]) task(async () => {
+  const { ctx, page } = await open(url, { width: 1440, theme: "dark" });
+  await page.waitForFunction(() => !document.querySelector(".sc-placeholder"), null, { timeout: 20000 }).catch(() => {});
+  const { controls, found } = await instantHovers(page);
+  record(controls > 20 && !found.length, `every hover on ${url} eases`, `${controls} controls${found.length ? "; instant: " + found.slice(0, 5).join(" | ") : ""}`);
+  await ctx.close();
+});
 
 // Theme switch and memory, the phone menu.
 task(async () => {

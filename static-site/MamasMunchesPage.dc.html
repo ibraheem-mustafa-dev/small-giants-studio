@@ -35,7 +35,7 @@ img{display:block;max-width:100%}
 <div style="position:relative;max-width:var(--max-w);margin:0 auto;padding:{{ L.secPad }};padding-top:{{ L.headPad }};padding-bottom:0;display:flex;flex-direction:column;gap:{{ L.gapM }}">
 <div style="display:grid;grid-template-columns:{{ L.splitCols }};gap:{{ L.gapM }};align-items:end">
 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px">
-<p data-enter="" style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)"><a href="/work" style="color:var(--accent);text-decoration:none" style-hover="color:var(--text);text-decoration:underline">Work</a> · Case study</p>
+<p data-enter="" style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)"><a href="/work" style="color:var(--accent);text-decoration:underline;text-decoration-color:transparent" style-hover="color:var(--text);text-decoration-color:var(--text)">Work</a> · Case study</p>
 <h1 data-enter="" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h1 }};line-height:var(--leading-display);letter-spacing:var(--tracking-display);color:var(--text)">Mama's <em style="font-style:normal;color:var(--accent-em)">Munches.</em></h1>
 </div>
 <p data-enter="" style="margin:0;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty;max-width:540px">An online shop for a made-to-order lactation cookie bakery, baked fresh in one mum's kitchen in Birmingham.</p>
@@ -145,12 +145,12 @@ img{display:block;max-width:100%}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7260}}'>
 class Component extends DCLogic {
   // ---- shared by every page: window size and the motion driver ----
-  state = { w: window.innerWidth, vh: window.innerHeight, step: 0 };
+  state = { w: window.SGSWidth(), vh: window.innerHeight, step: 0 };
   rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rootRef = React.createRef();
   componentDidMount() {
     this.onResize = () => {
-      this.setState({ w: window.innerWidth, vh: window.innerHeight }, () => {
+      this.setState({ w: window.SGSWidth(), vh: window.innerHeight }, () => {
         if (this.motion) this.motion.refresh();
         if (this.frameScenes) this.frameScenes();
       });
@@ -165,7 +165,7 @@ class Component extends DCLogic {
       if (window.SGSMotion && this.rootRef.current) {
         this.motion = window.SGSMotion.attach(this.rootRef.current, { onPin: (name, p) => { if (this.onPin) this.onPin(name, p); } });
       }
-      if (this.state.w !== window.innerWidth || this.state.vh !== window.innerHeight) this.onResize();
+      if (this.state.w !== window.SGSWidth() || this.state.vh !== window.innerHeight) this.onResize();
       else this.forceUpdate();
       // A link to a section (services#websites) arrives before the page has drawn, so make the jump once it has.
       if (location.hash.length > 1) {

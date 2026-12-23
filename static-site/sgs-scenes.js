@@ -260,7 +260,9 @@
         if (rm || e.pointerType !== 'mouse') return;
         var el = e.currentTarget, r = el.getBoundingClientRect(), max = parseFloat(el.getAttribute('data-tilt')) || 8;
         var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = 'transform .12s linear';
+        // Ease into the tilt as the pointer arrives, then follow it closely.
+        if (!el.sgsTiltFrom) el.sgsTiltFrom = e.timeStamp;
+        el.style.transition = e.timeStamp - el.sgsTiltFrom < 350 ? 'transform .35s ' + EASE : 'transform .12s linear';
         el.style.transform = 'perspective(1000px) rotateX(' + (-y * max).toFixed(2) + 'deg) rotateY(' + (x * max).toFixed(2) + 'deg) scale(1.02)';
         el.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
         el.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
@@ -268,6 +270,7 @@
       }
       function tiltOut(e) {
         var el = e.currentTarget;
+        el.sgsTiltFrom = 0;
         el.style.transition = 'transform .7s ' + EASE;
         el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
         el.style.setProperty('--g', '0');
@@ -294,6 +297,14 @@
   };
   window.SGSMotion = Motion;
 
+  /* The screen's width in CSS pixels, for choosing the phone, tablet or desktop layout. On a phone window.innerWidth grows
+     when anything overflows sideways, so a desktop header left over from a wider screen would keep itself in place; when it
+     disagrees with the width the stylesheets see, the layout width is the true one. */
+  window.SGSWidth = function () {
+    var w = window.innerWidth;
+    return window.matchMedia('(min-width:' + w + 'px)').matches ? w : document.documentElement.clientWidth || w;
+  };
+
   /* The floating WhatsApp button, as on the client sites: bottom right on every page, opening a chat with the business
      number. It sits under the header and its menu (z-index 60), and moves up by --sgs-float-lift when a bar (the
      cookie banner) takes the bottom of the screen. */
@@ -302,7 +313,7 @@
     var st = document.createElement('style');
     st.setAttribute('data-sgs', 'whatsapp');
     st.textContent = '.sgs-wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--sgs-float-lift,0px));z-index:50;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 8px 24px -6px rgba(0,0,0,.45);opacity:0;transform:translateY(12px) scale(.9);transition:opacity .4s ease,transform .4s cubic-bezier(.16,1,.3,1),bottom .3s ease}' +
-      '.sgs-wa.is-in{opacity:1;transform:none}.sgs-wa.is-in:hover{transform:scale(1.08)}.sgs-wa.is-in:active{transform:scale(.94)}' +
+      '.sgs-wa.is-in{opacity:1;transform:none}.sgs-wa.is-in:hover{color:#fff;transform:scale(1.08)}.sgs-wa.is-in:active{transform:scale(.94)}' +
       '.sgs-wa:focus-visible{outline:3px solid var(--orange,#F59E0B);outline-offset:3px}.sgs-wa svg{width:30px;height:30px;display:block}' +
       '@media (min-width:768px){.sgs-wa{right:max(28px,env(safe-area-inset-right));bottom:calc(28px + var(--sgs-float-lift,0px))}}' +
       '@media (prefers-reduced-motion:reduce){.sgs-wa{transition:none;transform:none}}@media print{.sgs-wa{display:none}}';
@@ -319,6 +330,25 @@
     setTimeout(function () { a.classList.add('is-in'); }, 600);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whatsapp); else whatsapp();
+
+  /* Chrome's phone preview (Inspect) breaks embedded pages (see .sgs-frames-broken in static.css). A hidden
+     300px frame, sealed off from this page as Cal.com's is, reports the width it was given: much less than 300 is the fault. */
+  function watchFrames() {
+    var probe = document.createElement('iframe');
+    probe.setAttribute('sandbox', 'allow-scripts');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.setAttribute('data-part', 'frame-probe');
+    probe.tabIndex = -1;
+    probe.title = 'Layout check';
+    probe.style.cssText = 'position:absolute;top:0;left:0;width:300px;height:10px;border:0;opacity:0;pointer-events:none';
+    probe.srcdoc = '<script>function s(){parent.postMessage({sgsFrame:innerWidth},"*")}s();addEventListener("resize",s)<\/script>';
+    window.addEventListener('message', function (e) {
+      if (e.source !== probe.contentWindow || !e.data || typeof e.data.sgsFrame !== 'number') return;
+      root.classList.toggle('sgs-frames-broken', e.data.sgsFrame < 260);
+    });
+    document.body.appendChild(probe);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchFrames); else watchFrames();
 
   window.SGSScenes = {
     setTheme: setTheme,

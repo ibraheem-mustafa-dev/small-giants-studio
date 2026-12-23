@@ -54,6 +54,10 @@ img{display:block;max-width:100%}
 </div>
 </div>
 <!-- SWAP-EVERTREEN: the forest is its own full-width row. Its frame cannot report its height, so the page sets it from the frame's width (evHeight); no inner scrollbar. -->
+<div data-part="frame-alt">
+<dc-import name="Button" version="primary" label="See my forest" href="https://www.evertreen.com/forest/697950af3dc86" newTab="true" hint-size="200px,56px"></dc-import>
+<p>Opens the forest on Evertreen. This browser's phone preview can't show it inside the page; real phones can.</p>
+</div>
 <div data-part="evertreen-embed" ref="{{ evRef }}" data-reveal="" style="width:100%"><iframe src="https://www.evertreen.com/forest/697950af3dc86?iframe=1" title="Small Giants Studio's Evertreen forest: every tree planted through a client project" loading="lazy" scrolling="no" width="1200" height="{{ evH }}" style="display:block;width:100%;height:{{ evH }}px;border:0;border-radius:var(--radius-l);background:var(--surface);overflow:hidden"></iframe></div>
 <div aria-hidden="true" data-part="forest-art" style="position:relative;height:{{ L.forestH }};margin:0 calc(-1 * {{ L.gutter }})">
 <div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--teal);border-radius:50% 50% 0 0 / 100% 100% 0 0;transform:scaleX(1.3)"></div>
@@ -106,12 +110,12 @@ img{display:block;max-width:100%}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4270}}'>
 class Component extends DCLogic {
   // ---- shared by every page: window size and the motion driver ----
-  state = { w: window.innerWidth, vh: window.innerHeight, step: 0 };
+  state = { w: window.SGSWidth(), vh: window.innerHeight, step: 0 };
   rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rootRef = React.createRef();
   componentDidMount() {
     this.onResize = () => {
-      this.setState({ w: window.innerWidth, vh: window.innerHeight }, () => {
+      this.setState({ w: window.SGSWidth(), vh: window.innerHeight }, () => {
         if (this.motion) this.motion.refresh();
         if (this.frameScenes) this.frameScenes();
       });
@@ -126,7 +130,7 @@ class Component extends DCLogic {
       if (window.SGSMotion && this.rootRef.current) {
         this.motion = window.SGSMotion.attach(this.rootRef.current, { onPin: (name, p) => { if (this.onPin) this.onPin(name, p); } });
       }
-      if (this.state.w !== window.innerWidth || this.state.vh !== window.innerHeight) this.onResize();
+      if (this.state.w !== window.SGSWidth() || this.state.vh !== window.innerHeight) this.onResize();
       else this.forceUpdate();
       // A link to a section (services#websites) arrives before the page has drawn, so make the jump once it has.
       if (location.hash.length > 1) {

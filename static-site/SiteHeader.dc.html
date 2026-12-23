@@ -72,11 +72,11 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","work","services","about","sustainability","contact"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
 class Component extends DCLogic {
-  state = { w: window.innerWidth, open: false, theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' };
+  state = { w: window.SGSWidth(), open: false, theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' };
   closeRef = React.createRef();
   componentDidMount() {
     this.onResize = () => {
-      const w = window.innerWidth;
+      const w = window.SGSWidth();
       if (w === this.state.w) return;
       this.setState({ w: w, open: w >= 1024 ? false : this.state.open });
     };

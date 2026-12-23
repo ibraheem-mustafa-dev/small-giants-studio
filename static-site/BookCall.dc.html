@@ -28,8 +28,12 @@ body{margin:0}
 </div>
 
 <div id="{{ calId }}" data-part="cal-inline" tabindex="-1" style="width:100%;min-height:{{ calMin }};max-height:640px;overflow-y:auto;overflow-x:hidden;border-radius:var(--radius-s)"></div>
-<p aria-live="polite" style="display:{{ waitShow }};margin:-8px 0 0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">{{ waitText }}</p>
-<p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">Prefer a full page? <a href="https://cal.com/smallgiantsstudio/chat" target="_blank" rel="noopener" style="color:var(--link);font-weight:var(--weight-strong)">Book on Cal.com</a></p>
+<div data-part="frame-alt">
+<dc-import name="Button" version="primary" label="Choose a day and time" href="https://cal.com/smallgiantsstudio/chat" newTab="true" hint-size="250px,56px"></dc-import>
+<p>Opens the booking calendar on Cal.com. This browser's phone preview can't show it inside the page; real phones can.</p>
+</div>
+<p data-part="cal-wait" aria-live="polite" style="display:{{ waitShow }};margin:-8px 0 0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">{{ waitText }}</p>
+<p data-part="cal-more" style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">Prefer a full page? <a href="https://cal.com/smallgiantsstudio/chat" target="_blank" rel="noopener" style="color:var(--link);font-weight:var(--weight-strong)">Book on Cal.com</a></p>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":600}}'>

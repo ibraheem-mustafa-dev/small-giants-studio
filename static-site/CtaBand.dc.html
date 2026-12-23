@@ -35,9 +35,9 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
-  state = { w: window.innerWidth };
+  state = { w: window.SGSWidth() };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w: w }); };
+    this.onResize = () => { const w = window.SGSWidth(); if (w !== this.state.w) this.setState({ w: w }); };
     window.addEventListener('resize', this.onResize);
   }
   componentWillUnmount() {
