@@ -20,7 +20,7 @@ body{margin:0}
 <header data-part="site-header" style="position:relative;font-family:var(--font-body);color:var(--text)">
 <div aria-hidden="true" style="position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background-color var(--dur) ease"></div>
 <div style="position:relative;max-width:var(--max-w);margin:0 auto;height:{{ L.h }};padding:0 {{ L.gutter }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:{{ L.gap }}">
-<a href="/" aria-label="Small Giants Studio, home" data-part="header-logo" style="display:flex;align-items:center;flex:none;border-radius:var(--radius-s)"><dc-import name="Logo" height="{{ L.logoH }}" hint-size="170px,48px"></dc-import></a>
+<a href="/" aria-label="Small Giants Studio, home" data-part="header-logo" style="display:flex;align-items:center;flex:none;border-radius:var(--radius-s)"><dc-import name="Logo" height="{{ L.logoH }}" hint-size="116px,38px"></dc-import></a>
 <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
 <nav aria-label="Main" data-part="header-nav">
 <ul style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px">
@@ -49,7 +49,7 @@ body{margin:0}
 <sc-if value="{{ burger }}" hint-placeholder-val="{{ false }}">
 <div id="sgs-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="{{ hidden }}" data-part="menu-drawer" onKeyDown="{{ onKey }}" style="position:fixed;inset:0;z-index:60;clip-path:{{ clip }};visibility:{{ vis }};transition:clip-path .7s var(--ease-out), visibility 0s linear {{ visDelay }};background:var(--bg);color:var(--text);display:flex;flex-direction:column;gap:28px;padding:0 {{ L.gutter }} 32px;box-sizing:border-box;overflow-y:auto">
 <div style="display:flex;align-items:center;justify-content:space-between;height:{{ L.h }};flex:none">
-<dc-import name="Logo" height="{{ L.logoH }}" hint-size="170px,48px"></dc-import>
+<dc-import name="Logo" height="{{ L.logoH }}" hint-size="116px,38px"></dc-import>
 <button type="button" ref="{{ closeRef }}" aria-label="Close menu" data-part="menu-close" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:var(--line-w) solid var(--text);border-radius:var(--radius-pill);background:transparent;color:var(--text);cursor:pointer;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease" style-hover="background:var(--text);color:var(--bg)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
 </div>
 <nav aria-label="Menu">

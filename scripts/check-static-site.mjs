@@ -246,14 +246,14 @@ for (const lost of ["/anything-else", "/anything/else"]) task(async () => {
   await ctx.close();
 });
 
-// Weak signal: with the shared parts (header, calendar, footer) and /mic's own stylesheet held back, each page as first drawn
-// on a phone has its styles and is no wider than the screen, so no loading placeholder pushes it sideways.
+// Weak signal: with the parts inside each page, its header and its footer (logo, buttons, calendar) and /mic's own stylesheet held back, each page as first drawn
+// on a 320px phone has its styles and is no wider than the screen, so no loading placeholder pushes it sideways.
 for (const url of PAGES) task(async () => {
-  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 812 } });
   const page = await ctx.newPage();
   let held = 0, release;
   const later = new Promise((ok) => { release = ok; });
-  await page.route(/\/(?!\w*Page\.dc)\w+\.dc(\.html)?$/, async (r) => { held++; await later; await r.continue().catch(() => {}); });
+  await page.route(/\/(?!\w*Page\.dc|SiteHeader|SiteFooter|CtaBand)\w+\.dc(\.html)?$/, async (r) => { held++; await later; await r.continue().catch(() => {}); });
   await page.route("**/mic.css", async (r) => { await new Promise((ok) => setTimeout(ok, 2500)); await r.continue().catch(() => {}); });
   await page.goto(base + url, { waitUntil: "commit", timeout: 90000 });
   await page.waitForFunction(() => document.querySelector("#dc-root h1, #dc-root h2"), null, { timeout: 60000 });
