@@ -238,6 +238,18 @@ for (const lost of ["/anything-else", "/anything/else"]) task(async () => {
   await ctx.close();
 });
 
+// Weak signal: a page never draws before its own styles are in. /mic is the one page with a stylesheet of its own.
+task(async () => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const page = await ctx.newPage();
+  await page.route("**/mic.css", async (r) => { await new Promise((ok) => setTimeout(ok, 4000)); await r.continue().catch(() => {}); });
+  await page.goto(base + "/mic", { waitUntil: "commit", timeout: 90000 });
+  await page.waitForFunction(() => { const r = document.querySelector("#dc-root"); return r && r.innerText.length > 100 && r.querySelector(".mic-hero"); }, null, { timeout: 60000 });
+  const over = await page.evaluate(() => ({ px: document.documentElement.scrollWidth - document.documentElement.clientWidth, styled: getComputedStyle(document.querySelector("#dc-root .mic-hero")).overflow === "hidden" }));
+  record(over.styled && over.px <= 1, "/mic waits for its stylesheet on a slow connection", over.styled ? `overflows by ${over.px}px` : "drew without its styles");
+  await ctx.close();
+});
+
 // The safety net: when the drawn page is late or never comes, the plain copy shows; when it arrives, it takes over.
 for (const [what, late] of [["never arrives", null], ["arrives after 7 seconds", 7000]]) task(async () => {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
@@ -362,7 +374,7 @@ task(async () => {
   await ctx.close();
 });
 await Promise.all(Array.from({ length: 6 }, async () => {
-  for (let fn; (fn = tasks.shift());) await fn().catch((e) => record(false, "a check stopped early", e.message.split("\n")[0]));
+  for (let fn; (fn = tasks.shift());) await fn().catch((e) => record(false, "a check stopped early", [e.message.split("\n")[0], (e.message.match(/navigating to "[^"]+"/) || [""])[0]].filter(Boolean).join(" ")));
 }));
 for (const [what, ok] of consentOut) record(ok, "consent: " + what);
 await browser.close();
