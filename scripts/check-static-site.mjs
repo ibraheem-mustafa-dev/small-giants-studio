@@ -233,20 +233,30 @@ for (const hash of ["seo-geo", "seo-marketing"]) task(async () => {
 // The 404 page, at the top level and at a deeper address (its components must still load from the site root).
 for (const lost of ["/anything-else", "/anything/else"]) task(async () => {
   const { ctx, page, res } = await open(lost, { width: 1440, theme: "dark" });
+  await page.waitForFunction(() => /Birmingham/.test(document.querySelector("#dc-root").innerText), null, { timeout: 30000 }).catch(() => {});
   const txt = await page.evaluate(() => document.querySelector("#dc-root").innerText);
   record(res.status() === 404 && /Birmingham/.test(txt) && /giants get lost/i.test(txt), `${lost} shows the 404 page with a 404 status`, `status ${res.status()}`);
   await ctx.close();
 });
 
-// Weak signal: a page never draws before its own styles are in. /mic is the one page with a stylesheet of its own.
-task(async () => {
+// Weak signal: with the shared parts (header, calendar, footer) and /mic's own stylesheet held back, each page as first drawn
+// on a phone has its styles and is no wider than the screen, so no loading placeholder pushes it sideways.
+for (const url of PAGES) task(async () => {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await ctx.newPage();
-  await page.route("**/mic.css", async (r) => { await new Promise((ok) => setTimeout(ok, 4000)); await r.continue().catch(() => {}); });
-  await page.goto(base + "/mic", { waitUntil: "commit", timeout: 90000 });
-  await page.waitForFunction(() => { const r = document.querySelector("#dc-root"); return r && r.innerText.length > 100 && r.querySelector(".mic-hero"); }, null, { timeout: 60000 });
-  const over = await page.evaluate(() => ({ px: document.documentElement.scrollWidth - document.documentElement.clientWidth, styled: getComputedStyle(document.querySelector("#dc-root .mic-hero")).overflow === "hidden" }));
-  record(over.styled && over.px <= 1, "/mic waits for its stylesheet on a slow connection", over.styled ? `overflows by ${over.px}px` : "drew without its styles");
+  let held = 0, release;
+  const later = new Promise((ok) => { release = ok; });
+  await page.route(/\/(?!\w*Page\.dc)\w+\.dc(\.html)?$/, async (r) => { held++; await later; await r.continue().catch(() => {}); });
+  await page.route("**/mic.css", async (r) => { await new Promise((ok) => setTimeout(ok, 2500)); await r.continue().catch(() => {}); });
+  await page.goto(base + url, { waitUntil: "commit", timeout: 90000 });
+  await page.waitForFunction(() => document.querySelector("#dc-root h1, #dc-root h2"), null, { timeout: 60000 });
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(() => {
+    const hero = document.querySelector("#dc-root .mic-hero");
+    return { px: document.documentElement.scrollWidth - document.documentElement.clientWidth, waiting: document.querySelectorAll("#dc-root .sc-placeholder").length, bare: !!hero && getComputedStyle(hero).overflow !== "hidden" };
+  });
+  record(held > 0 && seen.waiting > 0 && seen.px <= 1 && !seen.bare, `${url} fits a phone while its parts load`, seen.bare ? "drew without its styles" : `overflows by ${seen.px}px, ${seen.waiting} parts waiting`);
+  release();
   await ctx.close();
 });
 
