@@ -1,6 +1,8 @@
 // Browser check of the static site (static-site/) on any base URL: a local `vercel dev`, a preview or the live domain.
 //   node scripts/check-static-site.mjs <base url> [--shots <folder>]
-// For every page at 375 and 1440 wide, in the dark and the light theme: the page answers 200 and draws, no console
+// First the HTML as served, the way a crawler that runs no JavaScript reads it: no page holds a template code (two
+// opening curly brackets), and its structured data parses and lists the company LinkedIn page. Then in the browser, six at a time:
+// for every page at 375 and 1440 wide, in the dark and the light theme: the page answers 200 and draws, no console
 // errors or failed requests, nothing is fetched from a host outside the allowed list (Cal.com and Evertreen are the
 // only outside hosts), the display font loads and nothing overflows sideways. Then the behaviours DEPLOY.md lists:
 // the phone menu, the theme switch and that it is remembered, the Cal.com calendar on /contact in both themes,
@@ -30,11 +32,7 @@ async function open(url, { width, theme }) {
   await ctx.addInitScript((t) => { try { if (!sessionStorage.getItem("sgs-check")) { localStorage.setItem("sgs-theme", t); localStorage.setItem("sg_consent_v1", JSON.stringify({ analytics: "denied", ts: 1 })); sessionStorage.setItem("sgs-check", "1"); } } catch (e) {} }, theme);
   const page = await ctx.newPage();
   const errors = [], outside = [], failed = [];
-  // A page's raw template is parsed once before it draws, so the browser asks for image addresses that are still
-  // template holes ("/{{ heroPoster }}"); those 404s come from the design runtime, are counted apart and not failed.
-  const holes = new Set();
-  page.on("response", (r) => { if (r.status() === 404 && r.url().includes("%7B%7B")) holes.add(decodeURIComponent(new URL(r.url()).pathname)); });
-  page.on("console", (m) => { if (m.type() === "error" && !(/status of 404/.test(m.text()) && /%7B%7B/.test(m.location().url || ""))) errors.push(m.text().slice(0, 160)); });
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text().slice(0, 160)); });
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
   // Only the page's own requests: what an embedded frame (Evertreen, Cal.com) loads inside itself is the provider's.
   page.on("request", (r) => { const h = new URL(r.url()).host; if (h && !allowedHost(h) && r.frame() === page.mainFrame()) outside.push(h); });
@@ -42,13 +40,29 @@ async function open(url, { width, theme }) {
   const res = await page.goto(base + url, { waitUntil: "load", timeout: 90000 });
   await page.waitForFunction(() => document.querySelector("#dc-root") && document.querySelector("#dc-root").innerText.length > 100, null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(1200);
-  return { ctx, page, res, errors, outside, failed, holes };
+  return { ctx, page, res, errors, outside, failed };
 }
+
+// The HTML as served, before any script runs.
+for (const url of [...PAGES, "/anything-else"]) {
+  const html = await (await fetch(base + url)).text();
+  const codes = html.match(/\{\{[^}]*\}\}/g) || [];
+  const bad = codes.length || html.includes("{{") ? [`${codes.length} template codes, first ${codes[0]}`] : [];
+  try {
+    const org = JSON.parse((html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]);
+    if (!(org.sameAs || []).includes("https://www.linkedin.com/company/small-giants-studio/")) bad.push("structured data lacks the company LinkedIn page");
+  } catch (e) { bad.push(`structured data does not parse: ${e.message}`); }
+  record(!bad.length, `${url} as served: no template codes, structured data reads`, bad.join("; "));
+}
+
+// The browser checks are independent of each other, each in its own context, so they queue here and run six at a time.
+const tasks = [];
+const task = (fn) => tasks.push(fn);
 
 for (const url of PAGES) {
   for (const width of [375, 1440]) {
-    for (const theme of ["dark", "light"]) {
-      const { ctx, page, res, errors, outside, failed, holes } = await open(url, { width, theme });
+    for (const theme of ["dark", "light"]) task(async () => {
+      const { ctx, page, res, errors, outside, failed } = await open(url, { width, theme });
       const info = await page.evaluate(() => {
         const h = document.querySelector("#dc-root h1, #dc-root h2");
         return {
@@ -67,16 +81,16 @@ for (const url of PAGES) {
       if (errors.length) bad.push(`console: ${[...new Set(errors)].join(" | ")}`);
       if (outside.length) bad.push(`outside hosts: ${[...new Set(outside)].join(", ")}`);
       if (failed.length) bad.push(`failed: ${[...new Set(failed)].join(", ")}`);
-      record(!bad.length, `${url} at ${width} in ${theme}`, bad.concat(holes.size ? [`(not failed: ${holes.size} template-hole 404s)`] : []).join("; "));
+      record(!bad.length, `${url} at ${width} in ${theme}`, bad.join("; "));
       if (url === "/" || url === "/mic") await page.screenshot({ path: path.join(shots, `${url === "/" ? "home" : "mic"}-${width}-${theme}.png`) });
       await ctx.close();
-    }
+    });
   }
 }
 
 // The Cal.com calendar on /contact, both themes, both widths.
 for (const width of [375, 1440]) {
-  for (const theme of ["dark", "light"]) {
+  for (const theme of ["dark", "light"]) task(async () => {
     const { ctx, page } = await open("/contact", { width, theme });
     const card = page.locator("#book").first();
     await card.scrollIntoViewIfNeeded();
@@ -93,11 +107,11 @@ for (const width of [375, 1440]) {
     await page.waitForTimeout(1500);
     await card.screenshot({ path: path.join(shots, `book-${width}-${theme}.png`) });
     await ctx.close();
-  }
+  });
 }
 
 // Theme switch and memory, the phone menu.
-{
+task(async () => {
   const { ctx, page } = await open("/", { width: 375, theme: "dark" });
   const toggle = page.locator('button[aria-label*="theme" i], button[aria-label*="light" i], button[aria-label*="dark" i]').first();
   const menu = page.locator('button[aria-expanded][aria-label*="menu" i], button[aria-controls][aria-expanded]').first();
@@ -128,17 +142,21 @@ for (const width of [375, 1440]) {
   const kept = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   record(switched && after === "light" && kept === "light", "theme switch works and is remembered", `after click ${after}, after reload ${kept}`);
   await ctx.close();
-}
+});
 
 // Evertreen forest.
-{
+task(async () => {
   const { ctx, page } = await open("/sustainability", { width: 1440, theme: "dark" });
   const f = page.locator('[data-part="evertreen-embed"] iframe');
   await f.scrollIntoViewIfNeeded().catch(() => {});
-  await page.waitForTimeout(4000);
+  // Evertreen's own page takes 4 to 11 seconds to fill, so wait for its words, up to 25 seconds.
+  let words = 0;
+  for (let i = 0; i < 25 && words <= 20; i++) {
+    await page.waitForTimeout(1000);
+    const frame = page.frames().find((x) => x.url().includes("evertreen.com/forest"));
+    words = frame ? (await frame.evaluate(() => document.body.innerText.length).catch(() => 0)) : 0;
+  }
   const box = await f.boundingBox().catch(() => null);
-  const frame = page.frames().find((x) => x.url().includes("evertreen.com/forest"));
-  const words = frame ? (await frame.evaluate(() => document.body.innerText.length).catch(() => 0)) : 0;
   record(!!box && box.height > 300 && words > 20, "Evertreen forest shows on /sustainability", `frame ${box ? Math.round(box.width) + "x" + Math.round(box.height) : "missing"}, ${words} characters inside`);
   await f.screenshot({ path: path.join(shots, "evertreen-1440.png") }).catch(() => {});
   await ctx.close();
@@ -148,27 +166,27 @@ for (const width of [375, 1440]) {
   await m.page.waitForTimeout(4000);
   await f2.screenshot({ path: path.join(shots, "evertreen-375-light.png") }).catch(() => {});
   await m.ctx.close();
-}
+});
 
 // /services#seo-geo lands on that service; the old name lands too.
-for (const hash of ["seo-geo", "seo-marketing"]) {
+for (const hash of ["seo-geo", "seo-marketing"]) task(async () => {
   const { ctx, page } = await open("/services#" + hash, { width: 1440, theme: "dark" });
   await page.waitForTimeout(1500);
   const top = await page.evaluate(() => { const el = document.getElementById("seo-geo"); return el ? Math.round(el.getBoundingClientRect().top) : null; });
   record(top !== null && top > -200 && top < 400, `/services#${hash} lands on the SEO and GEO service`, `its top at ${top}px`);
   await ctx.close();
-}
+});
 
-// The 404 page.
-{
-  const { ctx, page, res } = await open("/anything-else", { width: 1440, theme: "dark" });
-  const txt = await page.evaluate(() => document.body.innerText);
-  record(res.status() === 404 && /giants get lost/i.test(txt), "/anything-else shows the 404 page with a 404 status", `status ${res.status()}`);
+// The 404 page, at the top level and at a deeper address (its components must still load from the site root).
+for (const lost of ["/anything-else", "/anything/else"]) task(async () => {
+  const { ctx, page, res } = await open(lost, { width: 1440, theme: "dark" });
+  const txt = await page.evaluate(() => document.querySelector("#dc-root").innerText);
+  record(res.status() === 404 && /Birmingham/.test(txt) && /giants get lost/i.test(txt), `${lost} shows the 404 page with a 404 status`, `status ${res.status()}`);
   await ctx.close();
-}
+});
 
 // Home film: frames load and change as the page scrolls.
-{
+task(async () => {
   const { ctx, page } = await open("/", { width: 1440, theme: "dark" });
   const frames = new Set();
   page.on("request", (r) => { const m = r.url().match(/film-(hero|roots)-\d+\.webp/); if (m) frames.add(m[0]); });
@@ -176,10 +194,10 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   await page.waitForTimeout(1000);
   record(frames.size >= 10, "Home film loads its frames as it scrolls", `${frames.size} frames fetched`);
   await ctx.close();
-}
+});
 
 // A Services video plays when reached.
-{
+task(async () => {
   const { ctx, page } = await open("/services", { width: 1440, theme: "dark" });
   let playing = false;
   for (let y = 0; y < 9000 && !playing; y += 400) {
@@ -189,10 +207,10 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   }
   record(playing, "a Services video plays when it is reached");
   await ctx.close();
-}
+});
 
 // The About film plays when it is reached, and nothing on /about pins the scroll.
-{
+task(async () => {
   const { ctx, page } = await open("/about", { width: 1440, theme: "dark" });
   const pins = await page.evaluate(() => document.querySelectorAll("#dc-root [data-pin]").length);
   const vid = page.locator('[data-part="bfg-film"] video');
@@ -201,10 +219,10 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   for (let i = 0; i < 20 && t === 0; i++) { await page.waitForTimeout(300); t = await vid.evaluate((v) => v.currentTime).catch(() => 0); }
   record(pins === 0 && t > 0, "the About film plays when reached, with no pinned scroll", `pinned sections ${pins}, played to ${t.toFixed(2)}s`);
   await ctx.close();
-}
+});
 
 // /mic: Copy button, PDF, contact card, MIC draft link.
-{
+task(async () => {
   const { ctx, page } = await open("/mic", { width: 375, theme: "dark" });
   const copy = page.locator("#dc-root button", { hasText: /^\s*Copy/ }).first();
   let copied = "";
@@ -226,7 +244,7 @@ for (const hash of ["seo-geo", "seo-marketing"]) {
   }
   record(!!draft, "/mic links the MIC draft site", draft ? draft.href : "no link");
   await ctx.close();
-}
+});
 
 
 // Cookie banner and analytics consent (the contact endpoint is stubbed, so no real message is sent).
@@ -239,7 +257,7 @@ async function ctxFor(w) {
   return { ctx, google };
 }
 // 1-2: fresh visit at 375, banner and lift, then Reject.
-{
+task(async () => {
   const { ctx, google } = await ctxFor(375); const p = await ctx.newPage();
   await p.goto(base + "/", { waitUntil: "load" }); await p.waitForTimeout(1500);
   const shown = await p.locator('[data-part="cookie-banner"]').isVisible();
@@ -255,9 +273,9 @@ async function ctxFor(w) {
   await p.locator('a[href="#cookie-settings"]').first().scrollIntoViewIfNeeded(); await p.locator('a[href="#cookie-settings"]').first().click(); await p.waitForTimeout(300);
   consentOut.push(["Cookie settings reopens the banner", await p.locator('[data-part="cookie-banner"]').isVisible()]);
   await ctx.close();
-}
+});
 // 3-5: Accept at 1440, GTM loads, form lead pushed.
-{
+task(async () => {
   const { ctx, google } = await ctxFor(1440); const p = await ctx.newPage();
   await p.goto(base + "/contact", { waitUntil: "load" }); await p.waitForTimeout(1500);
   const before = google.length;
@@ -272,7 +290,10 @@ async function ctxFor(w) {
   await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1500);
   consentOut.push(["accepted visitor: no banner, GTM loads again", (await p.locator('[data-part="cookie-banner"]').count()) === 0 && google.filter((u) => /gtm\.js/.test(u)).length >= 2]);
   await ctx.close();
-}
+});
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let fn; (fn = tasks.shift());) await fn().catch((e) => record(false, "a check stopped early", e.message.split("\n")[0]));
+}));
 for (const [what, ok] of consentOut) record(ok, "consent: " + what);
 await browser.close();
 const failed = results.filter((r) => !r.ok);

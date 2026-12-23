@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Contact | Small Giants Studio</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/tokens/colors.css">
+<link rel="stylesheet" href="/tokens/typography.css">
+<link rel="stylesheet" href="/tokens/spacing.css">
+<link rel="stylesheet" href="/tokens/motion.css">
+<script src="/sgs-scenes.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:var(--link)}a:hover{color:var(--text)}
+img{display:block;max-width:100%}
+:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset);box-shadow:0 0 0 var(--focus-offset) var(--ink)}
+::selection{background:var(--orange);color:var(--ink)}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" data-screen-label="Contact" style="position:relative;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--body-m);line-height:var(--leading-body);transition:background-color var(--dur) ease, color var(--dur) ease">
+
+<a href="#main" data-part="skip-link" style="position:absolute;left:-999px;top:12px;z-index:100;padding:12px 20px;border-radius:var(--radius-pill);background:var(--orange);color:var(--ink);font-weight:var(--weight-strong);text-decoration:none" style-focus="left:16px">Skip to main content</a>
+
+<dc-import name="SiteHeader" current="contact" hint-size="100%,76px" style="position:sticky;top:0;z-index:50;display:block"></dc-import>
+
+<main id="main">
+
+<section data-part="contact-hero" style="position:relative;margin-top:{{ L.pull }};overflow:hidden">
+<div aria-hidden="true" style="position:absolute;right:{{ L.gL }};top:{{ L.gTop }};width:{{ L.gW }};height:{{ L.gH }};display:{{ L.gShow }}"><dc-import name="Giant2D" hint-size="100%,100%" style="position:absolute;inset:0;display:block"></dc-import></div>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:{{ L.scrim }}"></div>
+<div style="position:relative;max-width:var(--max-w);margin:0 auto;padding:{{ L.secPad }};padding-top:{{ L.headPad }};display:grid;grid-template-columns:{{ L.heroCols }};gap:{{ L.gapL }};align-items:start">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:{{ L.heroTextPad }};max-width:{{ L.textMax }}">
+<p data-enter="" style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Contact</p>
+<h1 data-enter="" style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h1 }};line-height:var(--leading-display);letter-spacing:var(--tracking-display);color:var(--text);font-size:{{ L.h1c }}">Let's have a chat about <em style="font-style:normal;color:var(--accent-em)">where you want to grow.</em></h1>
+<p data-enter="" style="margin:0;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty;max-width:520px">No hard sell. Just an honest conversation about what's holding you back and whether I can help.</p>
+<ul data-enter="" style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+<li><a href="mailto:hello@smallgiantsstudio.co.uk" style="display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-size:{{ L.h4 }};color:var(--text);text-decoration:none" style-hover="color:var(--hover)">hello@smallgiantsstudio.co.uk</a></li>
+<li><a href="tel:+447424449555" style="display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-size:{{ L.h4 }};color:var(--text);text-decoration:none" style-hover="color:var(--hover)">07424 449555</a></li>
+<li style="margin:0;font-size:{{ L.body }};line-height:var(--leading-body);color:var(--text-body)">Birmingham, UK. UK-focused, but happy to help anyone doing meaningful work.</li>
+<li><a href="https://www.linkedin.com/in/ibraheem-mustafa" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--hover)"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:block;flex:none"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>Connect with Ibraheem on LinkedIn</a></li>
+<li><a href="https://www.linkedin.com/company/small-giants-studio/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--hover)"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:block;flex:none"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>Follow Small Giants Studio on LinkedIn</a></li>
+</ul>
+</div>
+<div data-enter="">
+<dc-import name="BookCall" hint-size="1200px,640px"></dc-import>
+</div>
+</div>
+</section>
+
+<section data-part="message" style="position:relative;background:linear-gradient(to bottom, var(--bg) 0, var(--bg-alt) 180px, var(--bg-alt) calc(100% - 180px), var(--bg) 100%);transition:background-color var(--dur) ease">
+<div style="position:relative;max-width:var(--max-w);margin:0 auto;padding:{{ L.secPad }};display:grid;grid-template-columns:{{ L.msgCols }};gap:{{ L.gapL }};align-items:start">
+<div data-reveal="" style="display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-size:var(--eyebrow);font-weight:var(--weight-strong);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--accent)">Prefer to write?</p>
+<h2 style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h2 }};line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);color:var(--text);text-wrap:balance">Send a <em style="font-style:normal;color:var(--accent-em)">message.</em></h2>
+<p style="margin:0;font-size:{{ L.lead }};line-height:1.5;color:var(--text-body);text-wrap:pretty">Fill in the form and I'll get back to you within 24 hours. No spam, ever.</p>
+<p style="margin:0;font-size:{{ L.body }};line-height:var(--leading-body);color:var(--text-body)">Not sure what you need yet? Have a look at <a href="/services" style="color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--text)">my services</a> or read more <a href="/about" style="color:var(--link);font-weight:var(--weight-strong)" style-hover="color:var(--text)">about me</a>.</p>
+</div>
+<sc-if value="{{ unsent }}" hint-placeholder-val="{{ true }}">
+<!-- SWAP-CONTACT-FORM: the form below is the one to wire up or replace. Keep it inside this sc-if so the sent message still works. -->
+<form data-reveal="" data-part="contact-form" onSubmit="{{ send }}" style="margin:0;display:flex;flex-direction:column;gap:18px;padding:{{ L.cardPad }};border-radius:var(--radius-l);background:var(--surface);border:1px solid var(--line)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="c-website">Leave this empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div style="display:grid;grid-template-columns:{{ L.pairCols }};gap:18px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="c-name" style="font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">Name</label>
+<input id="c-name" name="name" type="text" autocomplete="name" required="{{ yes }}" style="height:48px;padding:0 16px;border-radius:var(--radius-s);border:var(--line-w) solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;transition:border-color var(--dur-fast) ease" style-focus="border-color:var(--orange)">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="c-email" style="font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">Email</label>
+<input id="c-email" name="email" type="email" autocomplete="email" required="{{ yes }}" style="height:48px;padding:0 16px;border-radius:var(--radius-s);border:var(--line-w) solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;transition:border-color var(--dur-fast) ease" style-focus="border-color:var(--orange)">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="c-phone" style="font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">Phone <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+<input id="c-phone" name="phone" type="tel" autocomplete="tel" style="height:48px;padding:0 16px;border-radius:var(--radius-s);border:var(--line-w) solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;transition:border-color var(--dur-fast) ease" style-focus="border-color:var(--orange)">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="c-found" style="font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">How did you find me? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+<select id="c-found" name="found" style="width:100%;min-width:0;height:48px;padding:0 12px;border-radius:var(--radius-s);border:var(--line-w) solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px">
+<option value="">Select an option</option>
+<option>Google search</option>
+<option>AI or chatbot (ChatGPT, Gemini and so on)</option>
+<option>LinkedIn</option>
+<option>Referral from someone</option>
+<option>Muslims in Construction</option>
+<option>Association of Muslim Engineers</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<fieldset style="margin:0;padding:0;border:0;min-width:0">
+<legend style="padding:0;margin:0 0 10px;font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">What are you interested in? <span style="font-weight:400;color:var(--text-muted)">(pick any)</span></legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="min-height:44px;padding:0 16px;border-radius:var(--radius-pill);border:var(--line-w) solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur) var(--ease-spring)" style-hover="border-color:var(--orange);transform:translateY(-2px)">{{ t.label }}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="c-msg" style="font-size:var(--small);font-weight:var(--weight-strong);color:var(--text)">Message</label>
+<textarea id="c-msg" name="message" rows="5" required="{{ yes }}" style="padding:12px 16px;border-radius:var(--radius-s);border:var(--line-w) solid var(--line);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5;resize:vertical;transition:border-color var(--dur-fast) ease" style-focus="border-color:var(--orange)"></textarea>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<dc-import name="Button" version="primary" type="submit" label="Send message" data-part="contact-send" hint-size="200px,56px"></dc-import>
+<p style="margin:0;font-size:var(--small);line-height:1.5;color:var(--text-muted)">I'll get back to you within 24 hours.</p>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" data-part="contact-sent" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:{{ L.cardPad }};border-radius:var(--radius-l);background:var(--surface);border:1px solid var(--line)">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--orange);color:var(--ink)"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5l6 6L24 9"></path></svg></span>
+<h3 style="margin:0;font-family:var(--font-display);font-weight:var(--weight-display);font-size:{{ L.h3 }};line-height:1.1;letter-spacing:var(--tracking-heading);color:var(--text)">{{ sentTitle }}</h3>
+<p style="margin:0;font-size:{{ L.body }};line-height:var(--leading-body);color:var(--text-body)">{{ sentText }}</p>
+</div>
+</sc-if>
+</div>
+</section>
+
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,620px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3010}}'>
+class Component extends DCLogic {
+  // ---- shared by every page: window size and the motion driver ----
+  state = { w: window.innerWidth, vh: window.innerHeight, step: 0 };
+  rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rootRef = React.createRef();
+  componentDidMount() {
+    this.onResize = () => {
+      this.setState({ w: window.innerWidth, vh: window.innerHeight }, () => {
+        if (this.motion) this.motion.refresh();
+        if (this.frameScenes) this.frameScenes();
+      });
+    };
+    window.addEventListener('resize', this.onResize);
+    // The motion script may land a moment after the page does, so wait for it (a few seconds at most) before starting.
+    let tries = 0;
+    const start = () => {
+      if (!window.SGSMotion && tries++ < 40) { this.boot = setTimeout(start, 150); return; }
+      if (this.setup) this.setup();
+      if (this.frameScenes) this.frameScenes();
+      if (window.SGSMotion && this.rootRef.current) {
+        this.motion = window.SGSMotion.attach(this.rootRef.current, { onPin: (name, p) => { if (this.onPin) this.onPin(name, p); } });
+      }
+      if (this.state.w !== window.innerWidth || this.state.vh !== window.innerHeight) this.onResize();
+      else this.forceUpdate();
+      // A link to a section (services#websites) arrives before the page has drawn, so make the jump once it has.
+      if (location.hash.length > 1) {
+        this.jump = setTimeout(() => {
+          let el = null;
+          try {
+            let id = decodeURIComponent(location.hash.slice(1));
+            const alias = (window.SGS_SITE && window.SGS_SITE.hashAlias) || {};
+            if (alias[id]) id = alias[id];
+            el = document.getElementById(id);
+          } catch (e) {}
+          if (el) el.scrollIntoView();
+        }, 400);
+      }
+    };
+    this.boot = setTimeout(start, 80);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this.boot);
+    clearTimeout(this.jump);
+    if (this.motion) this.motion.destroy();
+  }
+  // Sizes shared by every page. "still" = reduced motion, or the design canvas showing the whole page at once: nothing pins.
+  base() {
+    const w = this.state.w, vh = this.state.vh;
+    const bp = w < 768 ? 'm' : w < 1024 ? 't' : 'd';
+    const v = (m, t, d) => (bp === 'm' ? m : bp === 't' ? t : d);
+    const wide = w >= 1280;
+    const still = window.SGSMotion ? window.SGSMotion.still() : (this.rm || vh > 1400);
+    const stage = Math.round(still ? Math.min(Math.max(vh, 680), 900) : Math.max(vh, 600));
+    return {
+      w: w, vh: vh, bp: bp, v: v, wide: wide, still: still, stage: stage,
+      L: {
+        gutter: v('var(--gutter-m)', 'var(--gutter-t)', 'var(--gutter-d)'),
+        secPad: v('var(--section-m) var(--gutter-m)', 'var(--section-t) var(--gutter-t)', 'var(--section-d) var(--gutter-d)'),
+        pull: v('calc(-1 * var(--header-h-m))', 'calc(-1 * var(--header-h-d))', 'calc(-1 * var(--header-h-d))'),
+        headPad: v('calc(var(--header-h-m) + 40px)', 'calc(var(--header-h-d) + 64px)', 'calc(var(--header-h-d) + 88px)'),
+        stageH: stage + 'px',
+        h1: v('var(--display-xl-m)', 'var(--display-xl-t)', wide ? 'var(--display-xl-d)' : 'var(--display-xl-l)'),
+        h2: v('var(--h2-m)', 'var(--h2-t)', 'var(--h2-d)'),
+        h3: v('var(--h3-m)', 'var(--h3-t)', 'var(--h3-d)'),
+        h4: v('var(--h4-m)', 'var(--h4-m)', 'var(--h4-d)'),
+        lead: v('var(--lead-m)', 'var(--lead-t)', 'var(--lead-d)'),
+        body: v('var(--body-m)', 'var(--body-m)', 'var(--body-d)'),
+        gapS: v('24px', '32px', '40px'),
+        gapM: v('40px', '56px', '72px'),
+        gapL: v('40px', '56px', '88px')
+      }
+    };
+  }
+  TOPICS = ['Digital transformation', 'Business development and strategy', 'Website design', 'CRM and operations', 'AI and automation', 'SEO, GEO and digital marketing', 'AI training and mentoring', 'Not sure yet, let’s chat'];
+  setup() {
+    const root = this.rootRef.current;
+    if (!root || this.rm) return;
+    root.querySelectorAll('[data-enter]').forEach((el, i) => {
+      el.animate([{ opacity: 0, translate: '0 34px', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }], { duration: 1000, delay: 150 + i * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    });
+  }
+  // In the design preview this only shows the "sent" message. On the live site (window.SGS_SITE.live) it posts the
+  // message to SGS_SITE.formEndpoint; with no endpoint, or if that fails, it opens the visitor's own email app with
+  // the message already written, so an enquiry is never lost.
+  send = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const cfg = window.SGS_SITE || {};
+    const form = e && e.target;
+    if (!cfg.live || !form || !form.elements) { this.setState({ sent: true }); return; }
+    if (this.busy) return;
+    const val = (n) => (form.elements[n] && form.elements[n].value ? String(form.elements[n].value).trim() : '');
+    const data = { name: val('name'), email: val('email'), phone: val('phone'), found: val('found'), message: val('message'), interests: Object.keys(this.state.picked || {}).filter((k) => this.state.picked[k]), website: val('website') };
+    const byEmail = () => {
+      const lines = [data.message, '', 'From: ' + data.name, 'Email: ' + data.email];
+      if (data.phone) lines.push('Phone: ' + data.phone);
+      if (data.interests.length) lines.push('Interested in: ' + data.interests.join(', '));
+      if (data.found) lines.push('Found you through: ' + data.found);
+      window.location.href = 'mailto:hello@smallgiantsstudio.co.uk?subject=' + encodeURIComponent('Website enquiry from ' + data.name) + '&body=' + encodeURIComponent(lines.join('\n'));
+      this.busy = false;
+      this.setState({ sent: true, viaEmail: true });
+    };
+    if (!cfg.formEndpoint || !window.fetch) { byEmail(); return; }
+    this.busy = true;
+    fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then((r) => (r.ok ? r.json().catch(() => ({ ok: true })) : Promise.reject(new Error('send failed'))))
+      .then((j) => { if (j && j.ok === false) throw new Error('send refused'); this.busy = false; this.setState({ sent: true, viaEmail: false }); if (window.sgTrack) window.sgTrack('generate_lead', { lead_source: 'contact_form', interests: data.interests.join(', ') }); })
+      .catch(byEmail);
+  };
+  renderVals() {
+    const b = this.base(), v = b.v, L = b.L;
+    const topics = this.TOPICS.map((t) => {
+      const on = !!(this.state.picked || {})[t];
+      return { label: t, on: on ? 'true' : 'false', bg: on ? 'var(--orange)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--text)', border: on ? 'var(--orange)' : 'var(--line)', pick: () => { const p = Object.assign({}, this.state.picked || {}); p[t] = !on; this.setState({ picked: p }); } };
+    });
+    Object.assign(L, { gL: 'max(var(--gutter-d), calc((100vw - var(--max-w)) / 2 + var(--gutter-d)))', gTop: 'calc(var(--header-h-d) + 88px)', gW: '260px', gH: '280px', gShow: v('none', 'none', 'block') });
+    Object.assign(L, {
+      heroCols: 'minmax(0, 1fr)',
+      h1c: v('var(--display-xl-m)', 'var(--display-xl-t)', 'var(--display-xl-l)'),
+      heroTextPad: v('0', '0', '0'),
+      textMax: v('none', 'none', 'calc(100% - 320px)'),
+      cardAlign: v('stretch', 'center', 'flex-end'),
+      scrim: 'none',
+      msgCols: v('minmax(0, 1fr)', 'minmax(0, 1fr)', 'minmax(0, 5fr) minmax(0, 7fr)'),
+      pairCols: v('minmax(0, 1fr)', 'repeat(2, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))'),
+      cardPad: v('24px 20px', '32px', '40px')
+    });
+    return { rootRef: this.rootRef, topics: topics, unsent: !this.state.sent, sent: !!this.state.sent,
+      sentTitle: this.state.viaEmail ? 'Nearly there. Press send in your email.' : 'Message sent. Thank you.',
+      sentText: this.state.viaEmail ? 'Your email app should have opened with your message ready to go. If it didn’t, email hello@smallgiantsstudio.co.uk or call 07424 449555.' : 'I’ll get back to you within 24 hours. If it’s urgent, call or WhatsApp 07424 449555.', send: this.send, yes: true, L: L };
+  }
+}
+</script>
+</body>
+</html>

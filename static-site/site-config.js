@@ -10,3 +10,9 @@ window.SGS_SITE = {
   // Section links from the old site that changed name.
   hashAlias: { 'website-development': 'websites', 'seo-marketing': 'seo-geo', 'marketing-strategy': 'business-strategy', 'approach': 'how-i-work', 'main-content': 'main' }
 };
+// Where the page runtime (support.js) finds each component: from the site root, so a 404 at any depth still draws, and at
+// the address Vercel serves without a redirect. A component missing from this list is looked for beside the page instead.
+window.__resources = {};
+['HomePage', 'ServicesPage', 'WorkPage', 'MamasMunchesPage', 'AboutPage', 'ContactPage', 'SustainabilityPage', 'MicPage',
+  'PrivacyPage', 'TermsPage', 'NotFoundPage', 'SiteHeader', 'SiteFooter', 'Logo', 'Button', 'CtaBand', 'BookCall', 'Giant2D'
+].forEach(function (name) { window.__resources['./' + name + '.dc.html'] = '/' + name + '.dc'; });
