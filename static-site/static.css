@@ -1,4 +1,4 @@
-/* The plain copy of each page, shown only when JavaScript is off. With JavaScript on it is hidden and the full site draws. */
+/* The plain copy of each page, shown when JavaScript is off or the drawn page is late (site-config.js). Otherwise it is hidden and the full site draws. */
 html{background:var(--bg,#062A2C)}
 body{margin:0}
 x-dc{display:none}

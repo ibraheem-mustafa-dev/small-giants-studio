@@ -16,3 +16,15 @@ window.__resources = {};
 ['HomePage', 'ServicesPage', 'WorkPage', 'MamasMunchesPage', 'AboutPage', 'ContactPage', 'SustainabilityPage', 'MicPage',
   'PrivacyPage', 'TermsPage', 'NotFoundPage', 'SiteHeader', 'SiteFooter', 'Logo', 'Button', 'CtaBand', 'BookCall', 'Giant2D'
 ].forEach(function (name) { window.__resources['./' + name + '.dc.html'] = '/' + name + '.dc'; });
+// Safety net for a slow or broken connection: if the drawn page has not arrived 4 seconds in, show the plain copy of the page
+// (static.css hides it only while <html> has the class "js"), and swap to the drawn page if it then arrives.
+(function () {
+  var html = document.documentElement, start = Date.now();
+  var timer = setInterval(function () {
+    var page = document.querySelector('#dc-root>.sc-host>.sc-host');
+    if (page && page.firstElementChild && !page.firstElementChild.classList.contains('sc-placeholder')) {
+      html.classList.add('js');
+      clearInterval(timer);
+    } else if (Date.now() - start > 4000) html.classList.remove('js');
+  }, 200);
+})();

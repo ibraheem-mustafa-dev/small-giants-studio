@@ -185,6 +185,23 @@ for (const lost of ["/anything-else", "/anything/else"]) task(async () => {
   await ctx.close();
 });
 
+// The safety net: when the drawn page is late or never comes, the plain copy shows; when it arrives, it takes over.
+for (const [what, late] of [["never arrives", null], ["arrives after 7 seconds", 7000]]) task(async () => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const page = await ctx.newPage();
+  await page.route(/\/WorkPage\.dc/, async (r) => { if (late === null) return r.abort(); await new Promise((ok) => setTimeout(ok, late)); await r.continue().catch(() => {}); });
+  await page.goto(base + "/work", { waitUntil: "commit" });
+  const plain = await page.locator("#sgs-static h1").waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false);
+  let ok = plain;
+  if (late !== null) {
+    await page.locator("#dc-root h1").first().waitFor({ state: "visible", timeout: 25000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    ok = plain && await page.locator("#dc-root h1").first().isVisible() && !(await page.locator("#sgs-static").isVisible());
+  }
+  record(ok, `the plain copy covers a drawn page that ${what}`);
+  await ctx.close();
+});
+
 // Home film: frames load and change as the page scrolls.
 task(async () => {
   const { ctx, page } = await open("/", { width: 1440, theme: "dark" });
