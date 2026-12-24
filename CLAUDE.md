@@ -17,16 +17,18 @@ Website for Small Giants Studio — a Birmingham-based digital transformation co
 
 ## Site Structure
 
-| Page | Route | Status |
-|------|-------|--------|
-| Homepage | `/` | ✅ Updated with illustrations |
-| About | `/about` | ✅ Layout overhauled + illustrations |
-| Services | `/services` | ✅ Illustrations + pricing signals |
-| Case Studies / Work | `/work` | ✅ Simplified + illustration |
-| Blog / Insights | `/insights` | ✅ Updated + illustration |
-| Contact | `/contact` | ✅ Overhauled + illustration |
-| Privacy Policy | `/privacy` | ✅ A11Y fixes + registration number |
-| Terms | `/terms` | ✅ A11Y fixes + registration number |
+| Page | Route |
+|------|-------|
+| Homepage | `/` |
+| About | `/about` |
+| Services | `/services` |
+| Work | `/work` |
+| Mama's Munches case study | `/mamas-munches-case-study` |
+| Contact | `/contact` |
+| Sustainability | `/sustainability` |
+| MIC gala cheat sheet | `/mic` |
+| Privacy Policy | `/privacy-policy` (`/privacy` redirects) |
+| Terms | `/terms-of-service` (`/terms` redirects) |
 
 ---
 
